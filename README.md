@@ -1,2 +1,89 @@
-# ENGR 315 Final Project
+# Final Project
 
+**Project Title:** Wheel Force and Torque Analysis with IMU Data for a Planetary Rover
+
+**Team Name:** Founding Frontier
+
+**Team Members:** Ryan Devlin, Andrew Koeppel, Nolan Tift
+
+# Objective and Motivation
+Our team chose to investigate planetary rover loading and motion because of our interests in robotics and mechanical engineering. Two members of our team are also involved in the NASA rover Lunabotics capstone and wanted to pursue a project related to their capstone work. Analyzing force, torque, and IMU data from a planetary rover provides an opportunity to apply computational methods to a real-world engineering application while exploring questions relevant to rover design and operation.
+
+The objective of this project is to analyze force and torque measurements collected from a rover's six wheels, along with IMU data recorded during a traverse. By examining how mechanical loading changes over time, comparing force variability across wheel measurement axes, and investigating the relationship between rover pitch and wheel torque, we aim to better understand the mechanical demands experienced during operation. The findings may provide useful insight into rover behavior and help identify areas for further investigation in the design and testing of the Lunabotics capstone rover.
+
+## Selected Dataset
+
+**Dataset:** BASEPROD: The Bardenas Semi-Desert Planetary Rover Dataset
+
+**Dataset Paper:** https://pmc.ncbi.nlm.nih.gov/articles/PMC11437203/
+
+**Dataset Download:** https://roboshare.esa.int/index.php/s/mzUOLbZI83jrZNO/download
+
+Our team selected approximately 20 minutes of data from a single rover traverse. The dataset includes the rover's path, timestamped force and torque measurements from all six wheels, and IMU data from the rover chassis. Both raw and corrected sensor readings are available, and we plan to use the corrected readings for our analysis.
+
+## Selected Research Questions
+
+**Question 1:** How do force and torque magnitudes vary over time as the rover traverses the course?
+
+We expect force and torque magnitudes to fluctuate throughout the traverse, with some periods experiencing higher mechanical loads than others. Identifying these periods may help determine operating conditions that warrant further investigation during rover design and testing.
+
+**Question 2:** How does force variability compare across each wheel's three measurement axes?
+
+We expect force variability to differ between measurement axes and wheels. Comparing these differences may help identify directions and wheel assemblies that experience greater fluctuations in loading, providing information relevant to the structural design of rover components.
+
+**Question 3:** How does the rover's pitch angle relate to the measured Y-axis torque at the front and rear wheels?
+
+We expect Y-axis torque to vary with the rover's pitch angle, potentially showing different relationships between the front and rear wheels. Identifying these relationships, or determining that they are weak, may help inform future drivetrain testing for the Lunabotics rover.
+
+# Introduction/Context of Project
+
+The BASEPROD dataset was collected during field tests of MaRTA, a half-scale model of the six-wheeled ExoMars Rosalind Franklin rover, in the Bardenas Reales semi-desert in Spain in July 2023. The rover traversed varied terrain, including dried riverbeds, slopes, pebbles, and rock outcrops. Six force-torque sensors mounted at the wheel assemblies recorded mechanical loading, while an onboard IMU recorded the rover chassis's orientation, angular velocity, and linear acceleration.
+
+These measurements provide an opportunity to investigate how wheel loading varies during a traverse and how it relates to rover motion. This project focuses on one approximately 20-minute traverse and uses the corrected force-torque measurements alongside the IMU data. The analysis will use Python to process the sensor measurements, calculate relevant metrics, and investigate patterns related to wheel loading, force variability, and the relationship between rover pitch and wheel torque.
+
+# Implementation Details
+
+## Question 1: How do force and torque magnitudes vary over time as the rover traverses the course?
+
+**Method:** The corrected force and torque measurements from all six wheel assemblies will be processed using their X, Y, and Z components. The resultant force and torque magnitudes will be calculated for each wheel at each timestamp. The measurements will then be plotted against elapsed time to examine how mechanical loading changes throughout the traverse.
+
+**Metrics:** The primary metrics will be resultant force magnitude (N) and resultant torque magnitude (N·m). Maximum, minimum, mean, and standard deviation values will also be calculated to summarize the loading experienced by each wheel.
+
+**Tools:** Python will be used with pandas to read and organize the data, NumPy to calculate resultant magnitudes and summary statistics, and Matplotlib to generate time-series plots.
+
+**Planned Visualizations:** Time-series plots will show resultant force and torque magnitudes versus elapsed time. Separate plots will be used for force and torque because they have different units. These plots will help identify periods of increased loading and compare loading patterns across the six wheels.
+
+## Question 2: How does force variability compare across each wheel's three measurement axes?
+
+**Method:** The corrected X, Y, and Z force measurements will be analyzed separately for each of the six wheels. Statistical measures will be calculated for each component and compared across wheels and measurement axes to identify differences in force variability.
+
+**Metrics:** The mean and standard deviation of each force component will be calculated. The standard deviation will be used as the primary measure of variability, with larger values indicating greater fluctuations in the measured force component.
+
+**Tools:** pandas and NumPy will be used to organize the measurements and calculate statistical summaries. Matplotlib will be used to visualize and compare the results.
+
+**Planned Visualizations:** A grouped bar chart will compare the standard deviation of the X, Y, and Z force components across all six wheels. This visualization will help identify which measurement axes and wheel assemblies experience the greatest force variability.
+
+## Question 3: How does the rover's pitch angle relate to the measured Y-axis torque at the front and rear wheels?
+
+**Method:** The rover's pitch angle will be obtained from the IMU's `Angle_Y` measurements. These values will be aligned by timestamp with the corrected `Torque_Y` measurements from the front-left, front-right, back-left, and back-right wheels. Scatter plots and linear regression will be used to investigate the relationship between pitch angle and Y-axis torque for the front and rear wheels.
+
+**Metrics:** The primary metrics will be pitch angle, Y-axis torque, the correlation coefficient, and the slope of the fitted regression line. These values will help characterize the strength, direction, and approximate linear trend of the relationship.
+
+**Tools:** pandas will be used to align the timestamped measurements, NumPy will support data processing, Matplotlib will generate scatter plots, and SciPy will be used to calculate correlation and linear regression statistics.
+
+**Planned Visualizations:** Scatter plots will display pitch angle against Y-axis torque, with fitted regression lines to show the overall trends. Front and rear wheel measurements will be compared to determine whether their torque relationships with pitch differ. A weak relationship would suggest that pitch alone does not explain the observed torque variation.
+
+# Results
+*to be populated later*
+
+# Conclusions
+*to be populated later*
+
+# Actions that need to be completed
+*to be populated later*
+
+# References/Source Files
+
+1. BASEPROD: The Bardenas Semi-Desert Planetary Rover Dataset. Research paper. https://pmc.ncbi.nlm.nih.gov/articles/PMC11437203/
+
+2. BASEPROD: The Bardenas Semi-Desert Planetary Rover Dataset. Dataset download. https://roboshare.esa.int/index.php/s/mzUOLbZI83jrZNO/download
