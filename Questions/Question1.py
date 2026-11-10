@@ -54,7 +54,7 @@ FR_Force_Magnitude = np.sqrt(FR['Force_X']**2 + FR['Force_Y']**2 + FR['Force_Z']
 CR_Force_Magnitude = np.sqrt(CR['Force_X']**2 + CR['Force_Y']**2 + CR['Force_Z']**2)
 BR_Force_Magnitude = np.sqrt(BR['Force_X']**2 + BR['Force_Y']**2 + BR['Force_Z']**2)
 
-"""FL.plot(x='Timestamp', y='Force_X', 
+FL.plot(x='Timestamp', y='Force_X', 
         title='Front Left Wheel Force X over Time', xlabel='Time (s)', ylabel='Force (N)', 
         figsize=(10, 6), grid=True)
 
@@ -65,4 +65,4 @@ plt.xlabel('Time (s)')
 plt.ylabel('Force (N)')
 plt.grid()
 
-plt.show()"""
+plt.show()
