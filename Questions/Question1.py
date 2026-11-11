@@ -57,6 +57,15 @@ def plot_average_maximum(averaged1, maximum1, averaged2, maximum2, title1, ylabe
     ax1.plot(averaged1.index, averaged1.values, label='Average Force', linewidth=1.5)
     ax1.plot(maximum1.index, maximum1.values, label='Maximum Force', linewidth=.8, linestyle='--', alpha=0.5)
 
+    # Add horizontal line for mean value of averaged1
+    mean_value = averaged1.mean()
+    ax1.axhline(mean_value, color='green', linestyle=':', label=f'Mean: {mean_value:.2f}')
+
+    # Add a red dot for the peak value of maximum1
+    max_value = maximum1.max()
+    max_time = maximum1.idxmax()
+    ax1.scatter(max_time, max_value, color='red', zorder=5, label=f'Peak: {max_value:.2f}')
+
     ax1.set_title(title1)
     ax1.set_ylabel(ylabel1)
     ax1.legend()
@@ -66,6 +75,15 @@ def plot_average_maximum(averaged1, maximum1, averaged2, maximum2, title1, ylabe
     ax2.plot(averaged2.index, averaged2.values, label='Average Torque', linewidth=1.5)
     ax2.plot(maximum2.index, maximum2.values, label='Maximum Torque', linewidth=.8, linestyle='--', alpha=0.5)
 
+    # Add horizontal line for mean value of averaged2
+    mean_value = averaged2.mean()
+    ax2.axhline(mean_value, color='green', linestyle=':', label=f'Mean: {mean_value:.2f}')
+
+    # Add a blue dot for the peak value of maximum2
+    max_value = maximum2.max()
+    max_time = maximum2.idxmax()
+    ax2.scatter(max_time, max_value, color='red', zorder=5, label=f'Peak: {max_value:.2f}')
+
     ax2.set_title(title2)
     ax2.set_xlabel('Time (s)')
     ax2.set_ylabel(ylabel2)
@@ -73,17 +91,33 @@ def plot_average_maximum(averaged1, maximum1, averaged2, maximum2, title1, ylabe
     ax2.grid(True)
 
     plt.tight_layout()
-    plt.show()
 
-# Read wheel data
+# Calculate the mean, standard deviation, maximum, minimum, and median for each wheel's force and torque magnitudes
+def calculate_statistics(force, torque):
+
+    statistics = {
+        'Force Mean': force.mean(),
+        'Force Std': force.std(),
+        'Force Maximum': force.max(),
+        'Force Minimum': force.min(),
+        'Force Median': force.median(),
+        
+        'Torque Mean': torque.mean(),
+        'Torque Std': torque.std(),
+        'Torque Maximum': torque.max(),
+        'Torque Minimum': torque.min(),
+        'Torque Median': torque.median()
+    }
+
+    return statistics
+
+# Read data
 FL = read_data("Data/FTS_FL_CORRECTED.csv")
 CL = read_data("Data/FTS_CL_CORRECTED.csv")
 BL = read_data("Data/FTS_BL_CORRECTED.csv")
 FR = read_data("Data/FTS_FR_CORRECTED.csv")
 CR = read_data("Data/FTS_CR_CORRECTED.csv")
 BR = read_data("Data/FTS_BR_CORRECTED.csv")
-
-# Read IMU data
 IMU = read_data("Data/IMU.csv")
 
 # Convert timestamps from nanoseconds to seconds and reset to start from zero
@@ -154,3 +188,19 @@ plot_average_maximum(CR_Averaged_M, CR_Maximum_M, CR_Averaged_T, CR_Maximum_T,
 plot_average_maximum(BR_Averaged_M, BR_Maximum_M, BR_Averaged_T, BR_Maximum_T,
                       'Back Right Wheel Average and Maximum Force Magnitude', 'Force (N)',
                         'Back Right Wheel Average and Maximum Torque Magnitude','Torque (N·m)')
+
+plt.show()
+
+FL_Stats = calculate_statistics(FL_Force_Magnitude, FL_Torque_Magnitude)
+CL_Stats = calculate_statistics(CL_Force_Magnitude, CL_Torque_Magnitude)
+BL_Stats = calculate_statistics(BL_Force_Magnitude, BL_Torque_Magnitude)
+FR_Stats = calculate_statistics(FR_Force_Magnitude, FR_Torque_Magnitude)
+CR_Stats = calculate_statistics(CR_Force_Magnitude, CR_Torque_Magnitude)
+BR_Stats = calculate_statistics(BR_Force_Magnitude, BR_Torque_Magnitude)
+
+Stats_Table = pd.DataFrame(
+    [FL_Stats, CL_Stats, BL_Stats, FR_Stats, CR_Stats, BR_Stats],
+    index=['Front Left', 'Center Left', 'Back Left', 'Front Right', 'Center Right', 'Back Right']
+)
+
+print(Stats_Table)
