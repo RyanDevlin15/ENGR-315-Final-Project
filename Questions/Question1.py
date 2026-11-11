@@ -101,7 +101,7 @@ def calculate_statistics(force, torque):
         'Force Maximum': force.max(),
         'Force Minimum': force.min(),
         'Force Median': force.median(),
-        
+
         'Torque Mean': torque.mean(),
         'Torque Std': torque.std(),
         'Torque Maximum': torque.max(),
@@ -119,6 +119,10 @@ FR = read_data("Data/FTS_FR_CORRECTED.csv")
 CR = read_data("Data/FTS_CR_CORRECTED.csv")
 BR = read_data("Data/FTS_BR_CORRECTED.csv")
 IMU = read_data("Data/IMU.csv")
+
+print(FL['Timestamp'].min())
+print(CL['Timestamp'].min())
+print(BL['Timestamp'].min())
 
 # Convert timestamps from nanoseconds to seconds and reset to start from zero
 FL = convert_timestamps(FL)
@@ -191,6 +195,7 @@ plot_average_maximum(BR_Averaged_M, BR_Maximum_M, BR_Averaged_T, BR_Maximum_T,
 
 plt.show()
 
+# Calculate statistics for each wheel's force and torque magnitudes
 FL_Stats = calculate_statistics(FL_Force_Magnitude, FL_Torque_Magnitude)
 CL_Stats = calculate_statistics(CL_Force_Magnitude, CL_Torque_Magnitude)
 BL_Stats = calculate_statistics(BL_Force_Magnitude, BL_Torque_Magnitude)
@@ -198,9 +203,11 @@ FR_Stats = calculate_statistics(FR_Force_Magnitude, FR_Torque_Magnitude)
 CR_Stats = calculate_statistics(CR_Force_Magnitude, CR_Torque_Magnitude)
 BR_Stats = calculate_statistics(BR_Force_Magnitude, BR_Torque_Magnitude)
 
+# Create a DataFrame to display the statistics for all wheels
 Stats_Table = pd.DataFrame(
     [FL_Stats, CL_Stats, BL_Stats, FR_Stats, CR_Stats, BR_Stats],
     index=['Front Left', 'Center Left', 'Back Left', 'Front Right', 'Center Right', 'Back Right']
 )
 
 print(Stats_Table)
+
