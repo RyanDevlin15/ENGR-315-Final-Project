@@ -17,118 +17,140 @@ Force: Newtons (N)
 Torque: Newton-meters (Nm)
 """
 
-# Read wheel data
-FL = pd.read_csv("Data/FTS_FL_CORRECTED.csv")
-CL = pd.read_csv("Data/FTS_CL_CORRECTED.csv")
-BL = pd.read_csv("Data/FTS_BL_CORRECTED.csv")
-FR = pd.read_csv("Data/FTS_FR_CORRECTED.csv")
-CR = pd.read_csv("Data/FTS_CR_CORRECTED.csv")
-BR = pd.read_csv("Data/FTS_BR_CORRECTED.csv")
+# Read data
+def read_data(file_path):
 
-# Read IMU data
-IMU = pd.read_csv("Data/IMU.csv")
+    return pd.read_csv(file_path)
 
-# Convert timestamps from nanoseconds to seconds
-FL['Timestamp'] *= 1e-9
-CL['Timestamp'] *= 1e-9
-BL['Timestamp'] *= 1e-9
-FR['Timestamp'] *= 1e-9
-CR['Timestamp'] *= 1e-9
-BR['Timestamp'] *= 1e-9
-IMU['Timestamp'] *= 1e-9
+# Convert timestamps from nanoseconds to seconds and reset to start from zero
+def convert_timestamps(df):
 
-# Reset Timestamps to start from zero
-FL['Timestamp'] -= FL['Timestamp'].min()
-CL['Timestamp'] -= CL['Timestamp'].min()
-BL['Timestamp'] -= BL['Timestamp'].min()
-FR['Timestamp'] -= FR['Timestamp'].min()
-CR['Timestamp'] -= CR['Timestamp'].min()
-BR['Timestamp'] -= BR['Timestamp'].min()
-IMU['Timestamp'] -= IMU['Timestamp'].min()
+    df['Timestamp'] *= 1e-9  # Convert from nanoseconds to seconds
+    df['Timestamp'] -= df['Timestamp'].min()  # Reset to start from zero
 
-# Calculate force magnitudes for each wheel
-FL_Force_Magnitude = np.sqrt(FL['Force_X']**2 + FL['Force_Y']**2 + FL['Force_Z']**2)
-CL_Force_Magnitude = np.sqrt(CL['Force_X']**2 + CL['Force_Y']**2 + CL['Force_Z']**2)
-BL_Force_Magnitude = np.sqrt(BL['Force_X']**2 + BL['Force_Y']**2 + BL['Force_Z']**2)
-FR_Force_Magnitude = np.sqrt(FR['Force_X']**2 + FR['Force_Y']**2 + FR['Force_Z']**2)
-CR_Force_Magnitude = np.sqrt(CR['Force_X']**2 + CR['Force_Y']**2 + CR['Force_Z']**2)
-BR_Force_Magnitude = np.sqrt(BR['Force_X']**2 + BR['Force_Y']**2 + BR['Force_Z']**2)
+    return df
+
+# Calculate the magnitudes of a vector given its components
+def calculate_magnitude(df, columns):
+
+    return np.sqrt(np.sum(df[columns]**2, axis=1))
 
 # Group timestamps into 1-second intervals
-FL_Time_Bin = FL['Timestamp'].astype(int)
-CL_Time_Bin = CL['Timestamp'].astype(int)
-BL_Time_Bin = BL['Timestamp'].astype(int)
-FR_Time_Bin = FR['Timestamp'].astype(int)
-CR_Time_Bin = CR['Timestamp'].astype(int)
-BR_Time_Bin = BR['Timestamp'].astype(int)
+def group_timestamps(df):
+
+    return df['Timestamp'].astype(int)
+
+# Calculate average and maximum values for a given magnitude series
+def calculate_average_maximum(magnitude_series, time_bins):
+
+    averaged = magnitude_series.groupby(time_bins).mean() # Calculate the average magnitude for each time bin
+    maximum = magnitude_series.groupby(time_bins).max() # Calculate the maximum magnitude for each time bin
+
+    return averaged, maximum
+
+# Plotting function for average and maximum magnitudes
+def plot_average_maximum(averaged1, maximum1, averaged2, maximum2, title1, ylabel1, title2, ylabel2):
+
+    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(12, 8), sharex=False)
+
+    # First plot
+    ax1.plot(averaged1.index, averaged1.values, label='Average Force', linewidth=1.5)
+    ax1.plot(maximum1.index, maximum1.values, label='Maximum Force', linewidth=.8, linestyle='--', alpha=0.5)
+
+    ax1.set_title(title1)
+    ax1.set_ylabel(ylabel1)
+    ax1.legend()
+    ax1.grid(True)
+
+    # Second plot
+    ax2.plot(averaged2.index, averaged2.values, label='Average Torque', linewidth=1.5)
+    ax2.plot(maximum2.index, maximum2.values, label='Maximum Torque', linewidth=.8, linestyle='--', alpha=0.5)
+
+    ax2.set_title(title2)
+    ax2.set_xlabel('Time (s)')
+    ax2.set_ylabel(ylabel2)
+    ax2.legend()
+    ax2.grid(True)
+
+    plt.tight_layout()
+    plt.show()
+
+# Read wheel data
+FL = read_data("Data/FTS_FL_CORRECTED.csv")
+CL = read_data("Data/FTS_CL_CORRECTED.csv")
+BL = read_data("Data/FTS_BL_CORRECTED.csv")
+FR = read_data("Data/FTS_FR_CORRECTED.csv")
+CR = read_data("Data/FTS_CR_CORRECTED.csv")
+BR = read_data("Data/FTS_BR_CORRECTED.csv")
+
+# Read IMU data
+IMU = read_data("Data/IMU.csv")
+
+# Convert timestamps from nanoseconds to seconds and reset to start from zero
+FL = convert_timestamps(FL)
+CL = convert_timestamps(CL)
+BL = convert_timestamps(BL)
+FR = convert_timestamps(FR)
+CR = convert_timestamps(CR)
+BR = convert_timestamps(BR)
+IMU = convert_timestamps(IMU)
+
+# Calculate force magnitudes for each wheel
+FL_Force_Magnitude = calculate_magnitude(FL, ['Force_X', 'Force_Y', 'Force_Z'])
+CL_Force_Magnitude = calculate_magnitude(CL, ['Force_X', 'Force_Y', 'Force_Z'])
+BL_Force_Magnitude = calculate_magnitude(BL, ['Force_X', 'Force_Y', 'Force_Z'])
+FR_Force_Magnitude = calculate_magnitude(FR, ['Force_X', 'Force_Y', 'Force_Z'])
+CR_Force_Magnitude = calculate_magnitude(CR, ['Force_X', 'Force_Y', 'Force_Z'])
+BR_Force_Magnitude = calculate_magnitude(BR, ['Force_X', 'Force_Y', 'Force_Z'])
+
+# Calculate torque magnitudes for each wheel
+FL_Torque_Magnitude = calculate_magnitude(FL, ['Torque_X', 'Torque_Y', 'Torque_Z'])
+CL_Torque_Magnitude = calculate_magnitude(CL, ['Torque_X', 'Torque_Y', 'Torque_Z'])
+BL_Torque_Magnitude = calculate_magnitude(BL, ['Torque_X', 'Torque_Y', 'Torque_Z'])
+FR_Torque_Magnitude = calculate_magnitude(FR, ['Torque_X', 'Torque_Y', 'Torque_Z'])
+CR_Torque_Magnitude = calculate_magnitude(CR, ['Torque_X', 'Torque_Y', 'Torque_Z'])
+BR_Torque_Magnitude = calculate_magnitude(BR, ['Torque_X', 'Torque_Y', 'Torque_Z'])
+
+# Group timestamps into 1-second intervals
+FL_Time_Bin = group_timestamps(FL)
+CL_Time_Bin = group_timestamps(CL)
+BL_Time_Bin = group_timestamps(BL)
+FR_Time_Bin = group_timestamps(FR)
+CR_Time_Bin = group_timestamps(CR)
+BR_Time_Bin = group_timestamps(BR)
 
 # Calculate average and maximum force magnitude
-FL_Averaged = FL_Force_Magnitude.groupby(FL_Time_Bin).mean()
-FL_Maximum = FL_Force_Magnitude.groupby(FL_Time_Bin).max()
-CL_Averaged = CL_Force_Magnitude.groupby(CL_Time_Bin).mean()
-CL_Maximum = CL_Force_Magnitude.groupby(CL_Time_Bin).max()
-BL_Averaged = BL_Force_Magnitude.groupby(BL_Time_Bin).mean()
-BL_Maximum = BL_Force_Magnitude.groupby(BL_Time_Bin).max()
-FR_Averaged = FR_Force_Magnitude.groupby(FR_Time_Bin).mean()
-FR_Maximum = FR_Force_Magnitude.groupby(FR_Time_Bin).max()
-CR_Averaged = CR_Force_Magnitude.groupby(CR_Time_Bin).mean()
-CR_Maximum = CR_Force_Magnitude.groupby(CR_Time_Bin).max()
-BR_Averaged = BR_Force_Magnitude.groupby(BR_Time_Bin).mean()
-BR_Maximum = BR_Force_Magnitude.groupby(BR_Time_Bin).max()
+FL_Averaged_M, FL_Maximum_M = calculate_average_maximum(FL_Force_Magnitude, FL_Time_Bin)
+CL_Averaged_M, CL_Maximum_M = calculate_average_maximum(CL_Force_Magnitude, CL_Time_Bin)
+BL_Averaged_M, BL_Maximum_M = calculate_average_maximum(BL_Force_Magnitude, BL_Time_Bin)
+FR_Averaged_M, FR_Maximum_M = calculate_average_maximum(FR_Force_Magnitude, FR_Time_Bin)
+CR_Averaged_M, CR_Maximum_M = calculate_average_maximum(CR_Force_Magnitude, CR_Time_Bin)
+BR_Averaged_M, BR_Maximum_M = calculate_average_maximum(BR_Force_Magnitude, BR_Time_Bin)
 
-plt.figure(figsize=(10, 6))
-plt.plot(FL_Averaged.index, FL_Averaged.values, label='Average Force', linewidth=1.5)
-plt.plot(FL_Maximum.index, FL_Maximum.values, label='Maximum Force', linewidth=.8, linestyle='--', alpha=0.5)
-plt.title('Front Left Wheel Average and Maximum Force Magnitude')
-plt.xlabel('Time (s)')
-plt.ylabel('Force (N)')
-plt.legend()
-plt.grid(True)
+# Calculate average and maximum torque magnitude
+FL_Averaged_T, FL_Maximum_T = calculate_average_maximum(FL_Torque_Magnitude, FL_Time_Bin)
+CL_Averaged_T, CL_Maximum_T = calculate_average_maximum(CL_Torque_Magnitude, CL_Time_Bin)
+BL_Averaged_T, BL_Maximum_T = calculate_average_maximum(BL_Torque_Magnitude, BL_Time_Bin)
+FR_Averaged_T, FR_Maximum_T = calculate_average_maximum(FR_Torque_Magnitude, FR_Time_Bin)
+CR_Averaged_T, CR_Maximum_T = calculate_average_maximum(CR_Torque_Magnitude, CR_Time_Bin)
+BR_Averaged_T, BR_Maximum_T = calculate_average_maximum(BR_Torque_Magnitude, BR_Time_Bin)       
 
-plt.figure(figsize=(10, 6))
-plt.plot(CL_Averaged.index, CL_Averaged.values, label='Average Force', linewidth=1.5)
-plt.plot(CL_Maximum.index, CL_Maximum.values, label='Maximum Force', linewidth=.8, linestyle='--', alpha=0.5)
-plt.title('Center Left Wheel Average and Maximum Force Magnitude')
-plt.xlabel('Time (s)')
-plt.ylabel('Force (N)')
-plt.legend()
-plt.grid(True)
-
-plt.figure(figsize=(10, 6))
-plt.plot(BL_Averaged.index, BL_Averaged.values, label='Average Force', linewidth=1.5)
-plt.plot(BL_Maximum.index, BL_Maximum.values, label='Maximum Force', linewidth=.8, linestyle='--', alpha=0.5)
-plt.title('Back Left Wheel Average and Maximum Force Magnitude')
-plt.xlabel('Time (s)')
-plt.ylabel('Force (N)')
-plt.legend()
-plt.grid(True)
-
-plt.figure(figsize=(10, 6))
-plt.plot(FR_Averaged.index, FR_Averaged.values, label='Average Force', linewidth=1.5)
-plt.plot(FR_Maximum.index, FR_Maximum.values, label='Maximum Force', linewidth=.8, linestyle='--', alpha=0.5)
-plt.title('Front Right Wheel Average and Maximum Force Magnitude')
-plt.xlabel('Time (s)')
-plt.ylabel('Force (N)')
-plt.legend()
-plt.grid(True)
-
-plt.figure(figsize=(10, 6))
-plt.plot(CR_Averaged.index, CR_Averaged.values, label='Average Force', linewidth=1.5)
-plt.plot(CR_Maximum.index, CR_Maximum.values, label='Maximum Force', linewidth=.8, linestyle='--', alpha=0.5)
-plt.title('Center Right Wheel Average and Maximum Force Magnitude')
-plt.xlabel('Time (s)')
-plt.ylabel('Force (N)')
-plt.legend()
-plt.grid(True)
-
-plt.figure(figsize=(10, 6))
-plt.plot(BR_Averaged.index, BR_Averaged.values, label='Average Force', linewidth=1.5)
-plt.plot(BR_Maximum.index, BR_Maximum.values, label='Maximum Force', linewidth=.8, linestyle='--', alpha=0.5)
-plt.title('Back Right Wheel Average and Maximum Force Magnitude')
-plt.xlabel('Time (s)')
-plt.ylabel('Force (N)')
-plt.legend()
-plt.grid(True)
-
-plt.show()
-plt.show()
+# Plotting average and maximum force and torque magnitudes for each wheel
+plot_average_maximum(FL_Averaged_M, FL_Maximum_M, FL_Averaged_T, FL_Maximum_T,
+                      'Front Left Wheel Average and Maximum Force Magnitude', 'Force (N)', 
+                        'Front Left Wheel Average and Maximum Torque Magnitude','Torque (N·m)')
+plot_average_maximum(CL_Averaged_M, CL_Maximum_M, CL_Averaged_T, CL_Maximum_T,
+                      'Center Left Wheel Average and Maximum Force Magnitude', 'Force (N)',
+                        'Center Left Wheel Average and Maximum Torque Magnitude','Torque (N·m)')
+plot_average_maximum(BL_Averaged_M, BL_Maximum_M, BL_Averaged_T, BL_Maximum_T,
+                      'Back Left Wheel Average and Maximum Force Magnitude', 'Force (N)',
+                        'Back Left Wheel Average and Maximum Torque Magnitude','Torque (N·m)')
+plot_average_maximum(FR_Averaged_M, FR_Maximum_M, FR_Averaged_T, FR_Maximum_T,
+                      'Front Right Wheel Average and Maximum Force Magnitude', 'Force (N)',
+                        'Front Right Wheel Average and Maximum Torque Magnitude','Torque (N·m)')
+plot_average_maximum(CR_Averaged_M, CR_Maximum_M, CR_Averaged_T, CR_Maximum_T,
+                      'Center Right Wheel Average and Maximum Force Magnitude', 'Force (N)',
+                        'Center Right Wheel Average and Maximum Torque Magnitude','Torque (N·m)')
+plot_average_maximum(BR_Averaged_M, BR_Maximum_M, BR_Averaged_T, BR_Maximum_T,
+                      'Back Right Wheel Average and Maximum Force Magnitude', 'Force (N)',
+                        'Back Right Wheel Average and Maximum Torque Magnitude','Torque (N·m)')
