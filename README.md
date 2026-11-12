@@ -99,6 +99,7 @@ These measurements provide an opportunity to investigate how wheel loading varie
 
 ### Statistical Analysis on Wheels
 
+**Table 1.** Summary statistics of resultant force and torque magnitudes for all six rover wheels, including mean, standard deviation, maximum, minimum, and median values.
 | Wheel | Mean Force (N) | Max Force (N) | Mean Torque (N·m) | Max Torque (N·m) |
 |:---:|:---:|:---:|:---:|:---:|
 | Front Left | 19.126 | 105.712 | 2.100 | 13.739 |
