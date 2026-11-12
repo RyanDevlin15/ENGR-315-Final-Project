@@ -109,7 +109,7 @@ These measurements provide an opportunity to investigate how wheel loading varie
 | Center Right | 21.943 | 87.555 | 2.591 | 12.501 |
 | Back Right | 13.835 | 74.694 | 1.768 | 9.496 |
 
-### Rover Trajectory with Timestamp Markers
+### Rover Trajectory with GPS, Timestamp, & Altitude Markers
 
 ![Rover Course](Figures/Rover_Course.png)
 **Figure 7:** Rover trajectory with GPS tags overload on aerial map. [2]
