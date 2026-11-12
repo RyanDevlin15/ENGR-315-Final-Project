@@ -77,7 +77,7 @@ These measurements provide an opportunity to investigate how wheel loading varie
 
 ## Question 1: How do force and torque magnitudes vary over time as the rover traverses the course?
 
-**Wheel Average & Maximum Force & Torque Magnitude Graphs**
+### Wheel Average & Maximum Force & Torque Magnitude Graphs
 
 ![Front Left Wheel](Figures/Question1/FL_Force_Torque.png)
 **Figure 1.** Average and maximum resultant force and torque magnitudes over time for the front-left wheel.
@@ -97,7 +97,7 @@ These measurements provide an opportunity to investigate how wheel loading varie
 ![Back Right Wheel](Figures/Question1/BR_Force_Torque.png)
 **Figure 6.** Average and maximum resultant force and torque magnitudes over time for the back-right wheel.
 
-**Statistical Analysis on Wheels**
+### Statistical Analysis on Wheels
 
 | Wheel | Mean Force (N) | Max Force (N) | Mean Torque (N·m) | Max Torque (N·m) |
 |:---:|:---:|:---:|:---:|:---:|
@@ -108,12 +108,12 @@ These measurements provide an opportunity to investigate how wheel loading varie
 | Center Right | 21.943 | 87.555 | 2.591 | 12.501 |
 | Back Right | 13.835 | 74.694 | 1.768 | 9.496 |
 
-**Rover Trajectory with Timestamp Markers**
+### Rover Trajectory with Timestamp Markers
 
 ![Rover Trajectory with Timestamp Markers](Figures/Question1/Rover_Trajectory_Timestamps.png)
 **Figure 7.** Rover trajectory showing its approximate position at 200-second intervals throughout the traverse.
 
-**Rover Trajectory with Force and Torque Markers per Wheel**
+### Rover Trajectory with Force and Torque Markers per Wheel
 
 ![Front Left Wheel Peak Locations](Figures/Question1/FL_Trajectory_Peaks.png)
 **Figure 8.** Locations of local force maxima exceeding 50 N and torque maxima exceeding 7 N·m for the front-left wheel.
