@@ -79,6 +79,13 @@ These measurements provide an opportunity to investigate how wheel loading varie
 
 **Wheel Average & Maximum Force & Torque Magnitude Graphs**
 
+![Front Left Wheel](Figures/Question1/FL_Force_Torque.png)
+![Center Left Wheel](Figures/Question1/CL_Force_Torque.png)
+![Back Left Wheel](Figures/Question1/BL_Force_Torque.png)
+![Front Right Wheel](Figures/Question1/FR_Force_Torque.png)
+![Center Right Wheel](Figures/Question1/CR_Force_Torque.png)
+![Back Right Wheel](Figures/Question1/BR_Force_Torque.png)
+
 **Statistical Analysis on Wheels**
 
 | Wheel | Mean Force (N) | Max Force (N) | Mean Torque (N·m) | Max Torque (N·m) |
@@ -92,7 +99,16 @@ These measurements provide an opportunity to investigate how wheel loading varie
 
 **Rover Trajectory with Timestamp Markers**
 
+![Rover Trajectory with Timestamp Markers](Figures/Question1/Rover_Trajectory_Timestamps.png)
+
 **Rover Trajectory with Force and Torque Markers per Wheel**
+
+![Front Left Wheel Peak Locations](Figures/Question1/FL_Trajectory_Peaks.png)
+![Center Left Wheel Peak Locations](Figures/Question1/CL_Trajectory_Peaks.png)
+![Back Left Wheel Peak Locations](Figures/Question1/BL_Trajectory_Peaks.png)
+![Front Right Wheel Peak Locations](Figures/Question1/FR_Trajectory_Peaks.png)
+![Center Right Wheel Peak Locations](Figures/Question1/CR_Trajectory_Peaks.png)
+![Back Right Wheel Peak Locations](Figures/Question1/BR_Trajectory_Peaks.png)
 
 ## Question 2: How does force variability compare across each wheel's three measurement axes?
 
