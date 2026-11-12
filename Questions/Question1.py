@@ -15,10 +15,7 @@ fn = importlib.util.module_from_spec(Function_Spec)
 Function_Spec.loader.exec_module(fn)
 
 import pandas as pd
-import numpy as np
 import matplotlib.pyplot as plt
-from scipy.signal import find_peaks
-
 
 """
 Question 1: How do force and torque magnitudes vary over time as the rover traverses the course?
