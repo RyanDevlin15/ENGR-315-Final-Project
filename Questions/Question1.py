@@ -129,7 +129,7 @@ Stats_Table = pd.DataFrame(
     index=['Front Left', 'Center Left', 'Back Left', 'Front Right', 'Center Right', 'Back Right']
 )
 
-print(Stats_Table)
+print(Stats_Table.round(3).to_string())
 
 # Shift coordinates relative to starting position
 GNSS_Easting = GNSS['UTM_Easting'] - GNSS['UTM_Easting'].iloc[0]

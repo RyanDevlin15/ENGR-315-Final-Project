@@ -74,7 +74,29 @@ These measurements provide an opportunity to investigate how wheel loading varie
 **Planned Visualizations:** Scatter plots will display pitch angle against Y-axis torque, with fitted regression lines to show the overall trends. Front and rear wheel measurements will be compared to determine whether their torque relationships with pitch differ. A weak relationship would suggest that pitch alone does not explain the observed torque variation.
 
 # Results
-*to be populated later*
+
+## Question 1: How do force and torque magnitudes vary over time as the rover traverses the course?
+
+**Wheel Average & Maximum Force & Torque Magnitude Graphs**
+
+**Statistical Analysis on Wheels**
+
+| Wheel | Mean Force (N) | Max Force (N) | Mean Torque (N·m) | Max Torque (N·m) |
+|:---:|:---:|:---:|:---:|:---:|
+| Front Left | 19.126 | 105.712 | 2.100 | 13.739 |
+| Center Left | 25.541 | 93.281 | 3.262 | 11.756 |
+| Back Left | 22.895 | 72.776 | 2.714 | 10.302 |
+| Front Right | 14.255 | 96.398 | 1.937 | 15.806 |
+| Center Right | 21.943 | 87.555 | 2.591 | 12.501 |
+| Back Right | 13.835 | 74.694 | 1.768 | 9.496 |
+
+**Rover Trajectory with Timestamp Markers**
+
+**Rover Trajectory with Force and Torque Markers per Wheel**
+
+## Question 2: How does force variability compare across each wheel's three measurement axes?
+
+## Question 3: How does the rover's pitch angle relate to the measured Y-axis torque at the front and rear wheels?
 
 # Conclusions
 *to be populated later*
