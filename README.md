@@ -80,26 +80,26 @@ These measurements provide an opportunity to investigate how wheel loading varie
 ### Wheel Average & Maximum Force & Torque Magnitude Graphs
 
 ![Front Left Wheel](Figures/Question1/FL_Force_Torque.png)
-**Figure 1.** Average and maximum resultant force and torque magnitudes over time for the front-left wheel.
+**Figure 1:** Average and maximum resultant force and torque magnitudes over time for the front-left wheel.
 
 ![Center Left Wheel](Figures/Question1/CL_Force_Torque.png)
-**Figure 2.** Average and maximum resultant force and torque magnitudes over time for the center-left wheel.
+**Figure 2:** Average and maximum resultant force and torque magnitudes over time for the center-left wheel.
 
 ![Back Left Wheel](Figures/Question1/BL_Force_Torque.png)
-**Figure 3.** Average and maximum resultant force and torque magnitudes over time for the back-left wheel.
+**Figure 3:** Average and maximum resultant force and torque magnitudes over time for the back-left wheel.
 
 ![Front Right Wheel](Figures/Question1/FR_Force_Torque.png)
-**Figure 4.** Average and maximum resultant force and torque magnitudes over time for the front-right wheel.
+**Figure 4:** Average and maximum resultant force and torque magnitudes over time for the front-right wheel.
 
 ![Center Right Wheel](Figures/Question1/CR_Force_Torque.png)
-**Figure 5.** Average and maximum resultant force and torque magnitudes over time for the center-right wheel.
+**Figure 5:** Average and maximum resultant force and torque magnitudes over time for the center-right wheel.
 
 ![Back Right Wheel](Figures/Question1/BR_Force_Torque.png)
-**Figure 6.** Average and maximum resultant force and torque magnitudes over time for the back-right wheel.
+**Figure 6:** Average and maximum resultant force and torque magnitudes over time for the back-right wheel.
 
 ### Statistical Analysis on Wheels
 
-**Table 1.** Summary statistics of resultant force and torque magnitudes for all six rover wheels, including mean, standard deviation, maximum, minimum, and median values.
+**Table 1:** Summary statistics of resultant force and torque magnitudes for all six rover wheels, including mean, standard deviation, maximum, minimum, and median values.
 | Wheel | Mean Force (N) | Max Force (N) | Mean Torque (N·m) | Max Torque (N·m) |
 |:---:|:---:|:---:|:---:|:---:|
 | Front Left | 19.126 | 105.712 | 2.100 | 13.739 |
@@ -111,28 +111,31 @@ These measurements provide an opportunity to investigate how wheel loading varie
 
 ### Rover Trajectory with Timestamp Markers
 
+![Rover Course](Figures/Rover_Course.png)
+**Figure 7:** Rover trajectory with GPS tags overload on aerial map. [2]
+
 ![Rover Trajectory with Timestamp Markers](Figures/Question1/Rover_Trajectory_Timestamps.png)
-**Figure 7.** Rover trajectory showing its approximate position at 200-second intervals throughout the traverse.
+**Figure 8:** Rover trajectory showing its approximate position at 200-second intervals throughout the traverse.
 
 ### Rover Trajectory with Force and Torque Markers per Wheel
 
 ![Front Left Wheel Peak Locations](Figures/Question1/FL_Trajectory_Peaks.png)
-**Figure 8.** Locations of local force maxima exceeding 50 N and torque maxima exceeding 7 N·m for the front-left wheel.
+**Figure 9:** Locations of local force maxima exceeding 50 N and torque maxima exceeding 7 N·m for the front-left wheel.
 
 ![Center Left Wheel Peak Locations](Figures/Question1/CL_Trajectory_Peaks.png)
-**Figure 9.** Locations of local force maxima exceeding 50 N and torque maxima exceeding 7 N·m for the center-left wheel.
+**Figure 10:** Locations of local force maxima exceeding 50 N and torque maxima exceeding 7 N·m for the center-left wheel.
 
 ![Back Left Wheel Peak Locations](Figures/Question1/BL_Trajectory_Peaks.png)
-**Figure 10.** Locations of local force maxima exceeding 50 N and torque maxima exceeding 7 N·m for the back-left wheel.
+**Figure 11:** Locations of local force maxima exceeding 50 N and torque maxima exceeding 7 N·m for the back-left wheel.
 
 ![Front Right Wheel Peak Locations](Figures/Question1/FR_Trajectory_Peaks.png)
-**Figure 11.** Locations of local force maxima exceeding 50 N and torque maxima exceeding 7 N·m for the front-right wheel.
+**Figure 12:** Locations of local force maxima exceeding 50 N and torque maxima exceeding 7 N·m for the front-right wheel.
 
 ![Center Right Wheel Peak Locations](Figures/Question1/CR_Trajectory_Peaks.png)
-**Figure 12.** Locations of local force maxima exceeding 50 N and torque maxima exceeding 7 N·m for the center-right wheel.
+**Figure 13:** Locations of local force maxima exceeding 50 N and torque maxima exceeding 7 N·m for the center-right wheel.
 
 ![Back Right Wheel Peak Locations](Figures/Question1/BR_Trajectory_Peaks.png)
-**Figure 13.** Locations of local force maxima exceeding 50 N and torque maxima exceeding 7 N·m for the back-right wheel.
+**Figure 14:** Locations of local force maxima exceeding 50 N and torque maxima exceeding 7 N·m for the back-right wheel.
 
 ## Question 2: How does force variability compare across each wheel's three measurement axes?
 
