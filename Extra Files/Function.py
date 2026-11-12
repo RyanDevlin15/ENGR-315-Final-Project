@@ -21,6 +21,13 @@ def calculate_magnitude(df, columns):
 
     return np.sqrt(np.sum(df[columns]**2, axis=1))
 
+# Obtain the pitch angle (Angle_Y) measurements from the IMU data
+def calculate_angle(df, column, degrees=False):
+
+    angle = df[column]
+
+    return np.degrees(angle) if degrees else angle
+
 # Group timestamps into 1-second intervals
 def group_timestamps(df):
 
@@ -75,6 +82,37 @@ def plot_average_maximum(averaged1, maximum1, averaged2, maximum2, title1, ylabe
     ax2.set_ylabel(ylabel2)
     ax2.legend()
     ax2.grid(True)
+
+    plt.tight_layout()
+
+# Plotting function for average and maximum magnitudes with pitch angle
+def plot_average_maximum_with_pitch(averaged, maximum, pitch, title, ylabel1, ylabel2):
+
+    fig, ax1 = plt.subplots(figsize=(12, 6))
+
+    # Plot average and maximum magnitudes
+    ax1.plot(averaged.index, averaged.values, label='Average Torque', linewidth=1.5)
+    ax1.plot(maximum.index, maximum.values, label='Maximum Torque', linewidth=.8, linestyle='--', alpha=0.5)
+
+    # Add horizontal line for mean value of averaged
+    mean_value = averaged.mean()
+    ax1.axhline(mean_value, color='green', linestyle=':', label=f'Mean: {mean_value:.2f}')
+
+    # Add a red dot for the peak value of maximum
+    max_value = maximum.max()
+    max_time = maximum.idxmax()
+    ax1.scatter(max_time, max_value, color='red', zorder=5, label=f'Peak: {max_value:.2f}')
+
+    ax1.set_title(title)
+    ax1.set_ylabel(ylabel1)
+    ax1.legend(loc='upper left')
+    ax1.grid(True)
+
+    # Create a second y-axis for pitch angle
+    ax2 = ax1.twinx()
+    ax2.plot(pitch.index, pitch.values, color='orange', label='Pitch Angle', linewidth=1.5)
+    ax2.set_ylabel(ylabel2)
+    ax2.legend(loc='upper right')
 
     plt.tight_layout()
 
