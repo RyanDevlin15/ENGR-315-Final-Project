@@ -114,8 +114,8 @@ These measurements provide an opportunity to investigate how wheel loading varie
 ![Rover Course](Figures/Rover_Course.png)
 **Figure 7:** Rover trajectory with GPS tags overload on aerial map. [2]
 
-![Rover Trajectory with Timestamp Markers](Figures/Question1/Rover_Trajectory_Timestamps.png)
-**Figure 8:** Rover trajectory showing its approximate position at 200-second intervals throughout the traverse.
+![Rover Trajectory with Timestamp Markers](Figures/Question1/Rover_Trajectory_Altitude.png)
+**Figure 8:** Rover trajectory showing its approximate position at 200-second intervals throughout the traverse and 20 altitude markers.
 
 ### Rover Trajectory with Force and Torque Markers per Wheel
 
@@ -142,7 +142,28 @@ These measurements provide an opportunity to investigate how wheel loading varie
 ## Question 3: How does the rover's pitch angle relate to the measured Y-axis torque at the front and rear wheels?
 
 # Conclusions
-*to be populated later*
+
+## Question 1: How do force and torque magnitudes vary over time as the rover traverses the course?
+
+The results demonstrate that force and torque loading varied throughout the rover's traverse, with noticeable differences between the six wheels. Overall, the left-side wheels experienced greater loading than the right-side wheels. The left wheels had an average force of 22.52 N and average torque of 2.69 N·m, compared to 16.68 N and 2.10 N·m for the right wheels. Additionally, the left-side wheels experienced more local maxima exceeding the selected force and torque thresholds of 50 N and 7 N·m.
+
+The center wheels experienced the highest average force and torque on their respective sides, while the front wheels experienced the highest maximum force and torque on their respective sides. Specifically, the front-left wheel recorded the highest force magnitude of 105.712 N, while the front-right wheel recorded the highest torque magnitude of 15.806 N·m. These differences demonstrate that average and peak loading varied between individual wheels.
+
+A particularly noticeable trend occurred between approximately 300–400 seconds, when both average and maximum force and torque measurements decreased across all six wheels. This interval coincided with the rover traveling along a relatively straight section of the course that appeared darker in the aerial imagery. One possible explanation is that this section consisted of firmer or more compact terrain, resulting in lower wheel loading. However, without detailed terrain measurements, this relationship cannot be confirmed.
+
+The spatial distribution of local maxima also demonstrated that high-loading events occurred at different locations throughout the traverse. The left-side wheels experienced numerous peaks between 50–300 seconds and again between approximately 550–800 seconds. Additionally, some loading events occurred at similar times across multiple wheels. For example, the center-left and back-left wheels experienced a maximum peak around 450 seconds, while the center-right and back-right wheels experienced a maximum peak around 125 seconds.
+
+Finally, the GNSS altitude measurements showed relatively little elevation change throughout the traverse, decreasing from approximately 399.3 m to 398.3 m. This suggests that substantial elevation changes were unlikely to be the primary explanation for the variations in wheel loading. Instead, differences in terrain characteristics, such as soil firmness, surface texture, and composition, may have contributed to the observed changes in force and torque. However, additional terrain measurements would be necessary to establish these relationships.
+
+Overall, the analysis demonstrates that rover wheel loading varied both spatially and temporally throughout the traverse. Differences between the left and right sides, variations between front, center, and rear wheels, and changes in loading along the course highlight the importance of evaluating individual wheel measurements when analyzing rover-terrain interactions.
+
+## Question 2: How does force variability compare across each wheel's three measurement axes?
+
+
+
+## Question 3: How does the rover's pitch angle relate to the measured Y-axis torque at the front and rear wheels?
+
+
 
 # Actions that need to be completed
 *to be populated later*

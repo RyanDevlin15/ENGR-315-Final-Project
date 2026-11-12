@@ -15,6 +15,7 @@ fn = importlib.util.module_from_spec(Function_Spec)
 Function_Spec.loader.exec_module(fn)
 
 import pandas as pd
+import numpy as np
 import matplotlib.pyplot as plt
 
 """
@@ -135,28 +136,51 @@ GNSS_Northing = GNSS['UTM_Northing'] - GNSS['UTM_Northing'].iloc[0]
 # Times to mark (seconds)
 Marker_Times = [0, 200, 400, 600, 800, 1000, 1200]
 
-# Plot the rover's trajectory with markers at specified timestamps
-plt.figure(figsize=(10, 8))
-plt.plot(GNSS_Easting, GNSS_Northing, label='Rover Trajectory')
+# Plot rover trajectory with timestamp and altitude markers
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(18, 8))
 
-# Find and mark closest position to each timestamp
+# LEFT GRAPH: Rover trajectory with timestamp markers
+ax1.plot(GNSS_Easting, GNSS_Northing, label='Rover Trajectory')
+
 for t in Marker_Times:
 
-    index = (GNSS['Timestamp'] - t).abs().idxmin()
+  index = (GNSS['Timestamp'] - t).abs().idxmin()
 
-    x = GNSS_Easting.loc[index]
-    y = GNSS_Northing.loc[index]
+  x = GNSS_Easting.loc[index]
+  y = GNSS_Northing.loc[index]
 
-    plt.scatter(x, y, s=60, label=f'{t} s', zorder=5)
-    plt.annotate(f'{t} s', (x, y), xytext=(8, 5),
-                 textcoords='offset points')
+  ax1.scatter(x, y, s=60, label=f'{t} s', zorder=5)
+  ax1.annotate(f'{t} s', (x, y), xytext=(8, 5), textcoords='offset points')
 
-plt.title('Rover Trajectory with Timestamp Markers')
-plt.xlabel('East-West Distance (m)')
-plt.ylabel('North-South Distance (m)')
-plt.axis('equal')
-plt.grid(True)
-plt.legend()
+ax1.set_title('Rover Trajectory with Timestamp Markers')
+ax1.set_xlabel('East-West Distance (m)')
+ax1.set_ylabel('North-South Distance (m)')
+ax1.axis('equal')
+ax1.grid(True)
+ax1.legend()
+
+# RIGHT GRAPH: Rover trajectory with 20 altitude markers
+ax2.plot(GNSS_Easting, GNSS_Northing, label='Rover Trajectory')
+
+Altitude_Indices = np.linspace(0, len(GNSS) - 1, 20, dtype=int)
+
+for index in Altitude_Indices:
+
+  x = GNSS_Easting.iloc[index]
+  y = GNSS_Northing.iloc[index]
+  altitude = GNSS['Altitude'].iloc[index]
+
+  ax2.scatter(x, y, s=60, zorder=5)
+  ax2.annotate(f'{altitude:.1f} m', (x, y), xytext=(8, 5), textcoords='offset points')
+
+ax2.set_title('Rover Trajectory with Altitude Markers')
+ax2.set_xlabel('East-West Distance (m)')
+ax2.set_ylabel('North-South Distance (m)')
+ax2.axis('equal')
+ax2.grid(True)
+ax2.legend()
+
+plt.tight_layout()
 
 # Find local maximums for force and torque magnitudes for each wheel
 Force_Peaks = []
