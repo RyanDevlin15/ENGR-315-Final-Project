@@ -86,6 +86,10 @@ fn.plot_average_maximum_with_pitch(BR_Averaged_T, BR_Maximum_T,IMU_Pitch_Degrees
 
 
 # Calculate the correlation coefficient between pitch angle and torque for each wheel
+
+pitch_binned = IMU_Pitch_Degrees.groupby(np.floor(IMU_Pitch_Degrees.index)).mean()
+
+
 FL_correlation, _ = stats.pearsonr(IMU_Pitch_Degrees.loc[FL_Time_Bin.index], FL_Averaged_T, alternative='two-sided')
 BL_correlation, _ = stats.pearsonr(IMU_Pitch_Degrees.loc[BL_Time_Bin.index], BL_Averaged_T, alternative='two-sided')
 FR_correlation, _ = stats.pearsonr(IMU_Pitch_Degrees.loc[FR_Time_Bin.index], FR_Averaged_T, alternative='two-sided')
