@@ -110,7 +110,7 @@ def plot_average_maximum_with_pitch(averaged, maximum, pitch, title, ylabel1, yl
 
     # Create a second y-axis for pitch angle
     ax2 = ax1.twinx()
-    ax2.plot(pitch.index, pitch.values, color='orange', label='Pitch Angle', linewidth=1.5)
+    ax2.plot(pitch.index, pitch.values, color='pink', label='Pitch Angle', linewidth=1.5)
     ax2.set_ylabel(ylabel2)
     ax2.legend(loc='upper right')
 

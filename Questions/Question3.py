@@ -2,8 +2,11 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 import sys
-from pathlib import Path
 import importlib.util
+import scipy.stats as stats
+from pathlib import Path
+# from scipy.stats import pearsonr
+
 
 # Add the "Extra Files" directory to the system path to import Function.py
 Project_Directory = Path(__file__).resolve().parent.parent
@@ -77,8 +80,22 @@ fn.plot_average_maximum_with_pitch(BR_Averaged_T, BR_Maximum_T,IMU_Pitch_Degrees
                         'Back Right Wheel Average and Maximum Torque vs. Pitch','Torque (N·m)','Pitch (degrees)')
 
 
-# Use polyfit for linear regression: numpy.polyfit(x, y, deg=1)
+# Use polyfit for linear regression: 
+# np.polyfit( deg=1)
 
+
+
+# Calculate the correlation coefficient between pitch angle and torque for each wheel
+FL_correlation, _ = stats.pearsonr(IMU_Pitch_Degrees.loc[FL_Time_Bin.index], FL_Averaged_T, alternative='two-sided')
+BL_correlation, _ = stats.pearsonr(IMU_Pitch_Degrees.loc[BL_Time_Bin.index], BL_Averaged_T, alternative='two-sided')
+FR_correlation, _ = stats.pearsonr(IMU_Pitch_Degrees.loc[FR_Time_Bin.index], FR_Averaged_T, alternative='two-sided')
+BR_correlation, _ = stats.pearsonr(IMU_Pitch_Degrees.loc[BR_Time_Bin.index], BR_Averaged_T, alternative='two-sided')
+
+# Print the correlation coefficients
+print(f"Correlation between pitch angle and front left wheel torque: {FL_correlation:.4f}")
+print(f"Correlation between pitch angle and back left wheel torque: {BL_correlation:.4f}")
+print(f"Correlation between pitch angle and front right wheel torque: {FR_correlation:.4f}")
+print(f"Correlation between pitch angle and back right wheel torque: {BR_correlation:.4f}")
 
 # Show all plots
-plt.show()
+# plt.show()
