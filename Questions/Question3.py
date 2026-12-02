@@ -57,6 +57,11 @@ IMU_Pitch = fn.calculate_angle(IMU, "Angle_Y")
 # Convert the pitch angle from radians to degrees and index it by the corresponding timestamps
 IMU_Pitch_Degrees = pd.Series(np.degrees(IMU_Pitch).to_numpy(), index=IMU['Timestamp'])
 
+# Group the IMU timestamps into 1-second intervals
+IMU_Time_Bin = fn.group_timestamps(IMU)
+Pitch_By_Row = pd.Series(np.degrees(IMU_Pitch).to_numpy(), index=IMU.index)
+Pitch_Averaged, _ = fn.calculate_average_maximum(Pitch_By_Row, IMU_Time_Bin)
+
 # Calculate torque magnitudes for each wheel
 FL_Torque_Magnitude = fn.calculate_magnitude(FL, ['Torque_X', 'Torque_Y', 'Torque_Z'])
 BL_Torque_Magnitude = fn.calculate_magnitude(BL, ['Torque_X', 'Torque_Y', 'Torque_Z'])
@@ -67,7 +72,7 @@ BR_Torque_Magnitude = fn.calculate_magnitude(BR, ['Torque_X', 'Torque_Y', 'Torqu
 FL_Averaged_T, FL_Maximum_T = fn.calculate_average_maximum(FL_Torque_Magnitude, FL_Time_Bin)
 BL_Averaged_T, BL_Maximum_T = fn.calculate_average_maximum(BL_Torque_Magnitude, BL_Time_Bin)
 FR_Averaged_T, FR_Maximum_T = fn.calculate_average_maximum(FR_Torque_Magnitude, FR_Time_Bin)
-BR_Averaged_T, BR_Maximum_T = fn.calculate_average_maximum(BR_Torque_Magnitude, BR_Time_Bin)       
+BR_Averaged_T, BR_Maximum_T = fn.calculate_average_maximum(BR_Torque_Magnitude, BR_Time_Bin)
 
 # Plotting average and maximum torque magnitudes and pitch for each wheel
 fn.plot_average_maximum_with_pitch(FL_Averaged_T, FL_Maximum_T, IMU_Pitch_Degrees,
@@ -80,26 +85,14 @@ fn.plot_average_maximum_with_pitch(BR_Averaged_T, BR_Maximum_T,IMU_Pitch_Degrees
                         'Back Right Wheel Average and Maximum Torque vs. Pitch','Torque (N·m)','Pitch (degrees)')
 
 
-# Use polyfit for linear regression: 
-# np.polyfit( deg=1)
+# Use polyfit for linear regression to find slope and r (correlation coefficient) values: 
 
+for name, df in {'FL': FL, 'BL': BL, 'FR': FR, 'BR': BR}.items():
+    Torque_Averaged = df['Torque_Y'].groupby(fn.group_timestamps(df)).mean()  # Average Torque_Y for each time bin
+    data = pd.concat([Pitch_Averaged, Torque_Averaged], axis=1, keys=['pitch', 'torque']).dropna() # Keep only time bins that have both pitch and torque
 
+    slope, intercept = np.polyfit(data['pitch'], data['torque'], deg=1)
+    r, p = stats.pearsonr(data['pitch'], data['torque'])
+    print(f"{name}: slope={slope:.4f} N·m/deg, intercept={intercept:.4f}, r={r:.3f}")
 
-# Calculate the correlation coefficient between pitch angle and torque for each wheel
-
-pitch_binned = IMU_Pitch_Degrees.groupby(np.floor(IMU_Pitch_Degrees.index)).mean()
-
-
-FL_correlation, _ = stats.pearsonr(IMU_Pitch_Degrees.loc[FL_Time_Bin.index], FL_Averaged_T, alternative='two-sided')
-BL_correlation, _ = stats.pearsonr(IMU_Pitch_Degrees.loc[BL_Time_Bin.index], BL_Averaged_T, alternative='two-sided')
-FR_correlation, _ = stats.pearsonr(IMU_Pitch_Degrees.loc[FR_Time_Bin.index], FR_Averaged_T, alternative='two-sided')
-BR_correlation, _ = stats.pearsonr(IMU_Pitch_Degrees.loc[BR_Time_Bin.index], BR_Averaged_T, alternative='two-sided')
-
-# Print the correlation coefficients
-print(f"Correlation between pitch angle and front left wheel torque: {FL_correlation:.4f}")
-print(f"Correlation between pitch angle and back left wheel torque: {BL_correlation:.4f}")
-print(f"Correlation between pitch angle and front right wheel torque: {FR_correlation:.4f}")
-print(f"Correlation between pitch angle and back right wheel torque: {BR_correlation:.4f}")
-
-# Show all plots
-# plt.show()
+plt.show()
