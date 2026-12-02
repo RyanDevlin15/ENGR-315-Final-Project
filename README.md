@@ -112,7 +112,7 @@ These measurements provide an opportunity to investigate how wheel loading varie
 ### Rover Trajectory with GPS, Timestamp, & Altitude Markers
 
 ![Rover Course](Figures/Rover_Course.png)
-**Figure 7:** Rover trajectory with GPS tags overload on aerial map. [2]
+**Figure 7:** Rover trajectory with GPS tags overlaid on aerial map. [2]
 
 ![Rover Trajectory with Timestamp Markers](Figures/Question1/Rover_Trajectory_Altitude.png)
 **Figure 8:** Rover trajectory showing its approximate position at 200-second intervals throughout the traverse and 20 altitude markers.
