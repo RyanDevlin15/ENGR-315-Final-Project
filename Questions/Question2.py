@@ -1,43 +1,46 @@
+import sys
+from pathlib import Path
+import importlib.util
+
+# Add the "Extra Files" directory to the system path to import Function.py
+Project_Directory = Path(__file__).resolve().parent.parent
+sys.path.append(str(Project_Directory / "Extra Files"))
+
+# Import the Function module from the "Extra Files" directory
+Function_Path = Project_Directory / "Extra Files" / "Function.py"
+Function_Spec = importlib.util.spec_from_file_location("Function", Function_Path)
+if Function_Spec is None or Function_Spec.loader is None:
+    raise ImportError(f"Could not load Function module from {Function_Path}")
+fn = importlib.util.module_from_spec(Function_Spec)
+Function_Spec.loader.exec_module(fn)
+
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
-from pathlib import Path
 
 """
 Question 2: How does force variability compare across each wheel's three measurement axes?
 """
 
-# Find the Data folder relative to this script
-data = Path(__file__).resolve().parent.parent / "Data"
+# Read data
+FL = fn.read_data("Data/FTS_FL_CORRECTED.csv")
+CL = fn.read_data("Data/FTS_CL_CORRECTED.csv")
+BL = fn.read_data("Data/FTS_BL_CORRECTED.csv")
+FR = fn.read_data("Data/FTS_FR_CORRECTED.csv")
+CR = fn.read_data("Data/FTS_CR_CORRECTED.csv")
+BR = fn.read_data("Data/FTS_BR_CORRECTED.csv")
+IMU = fn.read_data("Data/IMU.csv")
+GNSS = fn.read_data("Data/GNSS.csv")
 
-# Read wheel data
-FL = pd.read_csv(data / "FTS_FL_CORRECTED.csv")
-CL = pd.read_csv(data / "FTS_CL_CORRECTED.csv")
-BL = pd.read_csv(data / "FTS_BL_CORRECTED.csv")
-FR = pd.read_csv(data / "FTS_FR_CORRECTED.csv")
-CR = pd.read_csv(data / "FTS_CR_CORRECTED.csv")
-BR = pd.read_csv(data / "FTS_BR_CORRECTED.csv")
-
-# Read IMU data
-IMU = pd.read_csv(data / "IMU.csv")
-
-# Convert timestamps from nanoseconds to seconds
-FL['Timestamp'] *= 1e-9
-CL['Timestamp'] *= 1e-9
-BL['Timestamp'] *= 1e-9
-FR['Timestamp'] *= 1e-9
-CR['Timestamp'] *= 1e-9
-BR['Timestamp'] *= 1e-9
-IMU['Timestamp'] *= 1e-9
-
-# Reset Timestamps to start from zero
-FL['Timestamp'] -= FL['Timestamp'].min()
-CL['Timestamp'] -= CL['Timestamp'].min()
-BL['Timestamp'] -= BL['Timestamp'].min()
-FR['Timestamp'] -= FR['Timestamp'].min()
-CR['Timestamp'] -= CR['Timestamp'].min()
-BR['Timestamp'] -= BR['Timestamp'].min()
-IMU['Timestamp'] -= IMU['Timestamp'].min()
+# Convert timestamps from nanoseconds to seconds and reset to start from zero
+FL = fn.convert_timestamps(FL)
+CL = fn.convert_timestamps(CL)
+BL = fn.convert_timestamps(BL)
+FR = fn.convert_timestamps(FR)
+CR = fn.convert_timestamps(CR)
+BR = fn.convert_timestamps(BR)
+IMU = fn.convert_timestamps(IMU)
+GNSS = fn.convert_timestamps(GNSS)
 
 # Group the six wheel DataFrames
 wheels = [FL, CL, BL, FR, CR, BR]
