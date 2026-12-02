@@ -45,7 +45,6 @@ GNSS = fn.convert_timestamps(GNSS)
 # Group the six wheel DataFrames
 wheels = [FL, CL, BL, FR, CR, BR]
 
-
 wheel_names = ["FL", "CL", "BL", "FR", "CR", "BR"]
 force_columns = ["Force_X", "Force_Y", "Force_Z"]
 
