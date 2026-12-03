@@ -133,6 +133,7 @@ def calculate_statistics(force, torque):
 
     return statistics
 
+# Find local maximums in the magnitude data that exceed a specified threshold
 def find_local_maximums(data, magnitude, threshold):
 
     # Find local maximums

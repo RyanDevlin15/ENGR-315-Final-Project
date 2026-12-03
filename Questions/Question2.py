@@ -45,7 +45,6 @@ GNSS = fn.convert_timestamps(GNSS)
 # Group the six wheel DataFrames
 wheels = [FL, CL, BL, FR, CR, BR]
 
-
 wheel_names = ["FL", "CL", "BL", "FR", "CR", "BR"]
 force_columns = ["Force_X", "Force_Y", "Force_Z"]
 
@@ -68,7 +67,7 @@ print(stdev.round(3))
 # Plot 
 stdev.plot(kind="bar")
 plt.xlabel("Wheel")
-plt.ylabel("Force Standard Deviation")  
+plt.ylabel("Force Standard Deviation (N)")  
 plt.title("Force Variability Across Wheels")
 plt.legend(["X", "Y", "Z"], title="Axis")
 plt.show()
