@@ -91,25 +91,21 @@ def plot_average_maximum_with_pitch(averaged, maximum, pitch, title, ylabel1, yl
     fig, ax1 = plt.subplots(figsize=(12, 6))
 
     # Plot average and maximum magnitudes
-    ax1.plot(averaged.index, averaged.values, label='Average Torque', linewidth=1.5)
+    ax1.plot(averaged.index, averaged.values, label='Average Y-Axis Torque', linewidth=1.5)
     ax1.plot(maximum.index, maximum.values, label='Maximum Torque', linewidth=.8, linestyle='--', alpha=0.5)
 
     # Add horizontal line for mean value of averaged
     mean_value = averaged.mean()
     ax1.axhline(mean_value, color='green', linestyle=':', label=f'Mean: {mean_value:.2f}')
 
-    # Add a red dot for the peak value of maximum
-    max_value = maximum.max()
-    max_time = maximum.idxmax()
-    ax1.scatter(max_time, max_value, color='red', zorder=5, label=f'Peak: {max_value:.2f}')
-
     ax1.set_title(title)
     ax1.set_ylabel(ylabel1)
+    ax1.set_xlabel('Time (s)')
     ax1.grid(True)
 
     # Create a second y-axis for pitch angle
     ax2 = ax1.twinx()
-    ax2.plot(pitch.index, pitch.values, color='pink', label='Pitch Angle', linewidth=1.5)
+    ax2.plot(pitch.index, pitch.values, color='red', label='Pitch Angle', linewidth=1.5)
     ax2.set_ylabel(ylabel2)
         
     lines1, labels1 = ax1.get_legend_handles_labels()

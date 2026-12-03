@@ -63,26 +63,26 @@ Pitch_By_Row = pd.Series(np.degrees(IMU_Pitch).to_numpy(), index=IMU.index)
 Pitch_Averaged, _ = fn.calculate_average_maximum(Pitch_By_Row, IMU_Time_Bin)
 
 # Calculate torque magnitudes for each wheel
-FL_Torque_Magnitude = fn.calculate_magnitude(FL, ['Torque_X', 'Torque_Y', 'Torque_Z'])
-BL_Torque_Magnitude = fn.calculate_magnitude(BL, ['Torque_X', 'Torque_Y', 'Torque_Z'])
-FR_Torque_Magnitude = fn.calculate_magnitude(FR, ['Torque_X', 'Torque_Y', 'Torque_Z'])
-BR_Torque_Magnitude = fn.calculate_magnitude(BR, ['Torque_X', 'Torque_Y', 'Torque_Z'])
+FL_Torque_Y = fn.calculate_magnitude(FL, ['Torque_Y'])
+BL_Torque_Y = fn.calculate_magnitude(BL, ['Torque_Y'])
+FR_Torque_Y = fn.calculate_magnitude(FR, ['Torque_Y'])
+BR_Torque_Y = fn.calculate_magnitude(BR, ['Torque_Y'])
 
 # Calculate average and maximum torque magnitude
-FL_Averaged_T, FL_Maximum_T = fn.calculate_average_maximum(FL_Torque_Magnitude, FL_Time_Bin)
-BL_Averaged_T, BL_Maximum_T = fn.calculate_average_maximum(BL_Torque_Magnitude, BL_Time_Bin)
-FR_Averaged_T, FR_Maximum_T = fn.calculate_average_maximum(FR_Torque_Magnitude, FR_Time_Bin)
-BR_Averaged_T, BR_Maximum_T = fn.calculate_average_maximum(BR_Torque_Magnitude, BR_Time_Bin)
+FL_Averaged_T, FL_Maximum_T = fn.calculate_average_maximum(FL_Torque_Y, FL_Time_Bin)
+BL_Averaged_T, BL_Maximum_T = fn.calculate_average_maximum(BL_Torque_Y, BL_Time_Bin)
+FR_Averaged_T, FR_Maximum_T = fn.calculate_average_maximum(FR_Torque_Y, FR_Time_Bin)
+BR_Averaged_T, BR_Maximum_T = fn.calculate_average_maximum(BR_Torque_Y, BR_Time_Bin)
 
 # Plotting average and maximum torque magnitudes and pitch for each wheel
 fn.plot_average_maximum_with_pitch(FL_Averaged_T, FL_Maximum_T, IMU_Pitch_Degrees,
-                        'Front Left Wheel Average and Maximum Torque vs. Pitch','Torque (N·m)','Pitch (degrees)')
+                        'Front Left Wheel Y-Axis Torque vs. Pitch','Torque (N·m)','Pitch (degrees)')
 fn.plot_average_maximum_with_pitch(BL_Averaged_T, BL_Maximum_T,IMU_Pitch_Degrees,
-                        'Back Left Wheel Average and Maximum Torque vs. Pitch','Torque (N·m)','Pitch (degrees)')
+                        'Back Left Wheel Y-Axis Torque vs. Pitch','Torque (N·m)','Pitch (degrees)')
 fn.plot_average_maximum_with_pitch(FR_Averaged_T, FR_Maximum_T,IMU_Pitch_Degrees,
-                        'Front Right Wheel Average and Maximum Torque vs. Pitch','Torque (N·m)','Pitch (degrees)')
+                        'Front Right Wheel Y-Axis Torque vs. Pitch','Torque (N·m)','Pitch (degrees)')
 fn.plot_average_maximum_with_pitch(BR_Averaged_T, BR_Maximum_T,IMU_Pitch_Degrees,
-                        'Back Right Wheel Average and Maximum Torque vs. Pitch','Torque (N·m)','Pitch (degrees)')
+                        'Back Right Wheel Y-Axis Torque vs. Pitch','Torque (N·m)','Pitch (degrees)')
 
 
 # Use polyfit for linear regression to find slope and r (correlation coefficient) values: 
