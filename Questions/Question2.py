@@ -67,7 +67,7 @@ print(stdev.round(3))
 # Plot 
 stdev.plot(kind="bar")
 plt.xlabel("Wheel")
-plt.ylabel("Force Standard Deviation")  
+plt.ylabel("Force Standard Deviation (N)")  
 plt.title("Force Variability Across Wheels")
 plt.legend(["X", "Y", "Z"], title="Axis")
 plt.show()
