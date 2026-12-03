@@ -1,15 +1,15 @@
 # Final Project
 
-**Project Title:** Wheel Force and Torque Analysis with IMU Data for a Planetary Rover
+**Project Title:** Wheel Force & Torque Analysis with IMU & GPS Data for a Planetary Rover
 
 **Team Name:** Founding Frontier
 
 **Team Members:** Ryan Devlin, Andrew Koeppel, Nolan Tift
 
 # Objective and Motivation
-Our team chose to investigate planetary rover loading and motion because of our interests in robotics and mechanical engineering. Two members of our team are also involved in the NASA rover Lunabotics capstone and wanted to pursue a project related to their capstone work. Analyzing force, torque, and IMU data from a planetary rover provides an opportunity to apply computational methods to a real-world engineering application while exploring questions relevant to rover design and operation.
+Our team chose to investigate planetary rover loading and motion because of our interests in robotics and mechanical engineering. Two members of our team are also involved in the NASA rover Lunabotics capstone and wanted to pursue a project related to their capstone work. Analyzing force, torque, IMU, and GPS data from a planetary rover provides an opportunity to apply computational methods to a real-world engineering application while exploring questions relevant to rover design and operation.
 
-The objective of this project is to analyze force and torque measurements collected from a rover's six wheels, along with IMU data recorded during a traverse. By examining how mechanical loading changes over time, comparing force variability across wheel measurement axes, and investigating the relationship between rover pitch and wheel torque, we aim to better understand the mechanical demands experienced during operation. The findings may provide useful insight into rover behavior and help identify areas for further investigation in the design and testing of the Lunabotics capstone rover.
+The objective of this project is to analyze force and torque measurements collected from a rover's six wheels, along with IMU and GPS data recorded during a traverse. By examining how mechanical loading changes over time, comparing force variability across wheel measurement axes, and investigating the relationship between rover pitch and wheel torque, we aim to better understand the mechanical demands experienced during operation. The findings may provide useful insight into rover behavior and help identify areas for further investigation in the design and testing of the Lunabotics capstone rover.
 
 ## Selected Dataset
 
