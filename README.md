@@ -139,6 +139,34 @@ These measurements provide an opportunity to investigate how wheel loading varie
 
 ## Question 2: How does force variability compare across each wheel's three measurement axes?
 
+**Table 2:** Mean force about each wheel’s measurement axes.
+
+| Wheel | Mean X-axis force (N) | Mean Y-axis force (N) | Mean Z-axis force (N) |
+|---|---:|---:|---:|
+| Front Left (FL) | -6.515 | -4.091 | 11.215 |
+| Center Left (CL) | -8.367 | -20.980 | -3.695 |
+| Back Left (BL) | 17.626 | 10.647 | 1.958 |
+| Front Right (FR) | -0.246 | -2.103 | -1.488 |
+| Center Right (CR) | -4.080 | -16.520 | -4.724 |
+| Back Right (BR) | 2.484 | 6.423 | 3.854 |
+
+The force variability for the front and center wheels (both left and right) was greatest in the Z axis, followed by X and then Z. Both the back wheels experienced the greatest for variability in the X axis, followed by Y and then Z. The front left wheel recorded the highest standard deviations in the X and Z axis of 10.537 N and 11.164 N. The back right wheel recorded the highest Y axis standard deviation or 8.452 N.
+
+**Table 3:** Sample standard deviation of force about each wheel’s measurement axes.
+
+| Wheel | X-axis standard deviation (N) | Y-axis standard deviation (N) | Z-axis standard deviation (N) |
+|---|---:|---:|---:|
+| Front Left (FL) | 10.537 | 7.996 | 11.164 |
+| Center Left (CL) | 7.716 | 7.466 | 9.550 |
+| Back Left (BL) | 8.820 | 7.646 | 5.877 |
+| Front Right (FR) | 9.828 | 8.051 | 10.413 |
+| Center Right (CR) | 8.327 | 6.667 | 10.192 |
+| Back Right (BR) | 9.113 | 8.452 | 5.532 |
+
+![Center Right Wheel Peak Locations](Figures/Question2/force_variability.png)
+
+**Figure 15:** Force variability across the six wheels
+
 ## Question 3: How does the rover's pitch angle relate to the measured Y-axis torque at the front and rear wheels?
 
 # Conclusions
@@ -159,7 +187,13 @@ Overall, the analysis demonstrates that rover wheel loading varied both spatiall
 
 ## Question 2: How does force variability compare across each wheel's three measurement axes?
 
+The results show that force variability differed across each measurement axis and the greatest variability was dependent on the wheel position. For the front and center wheels, the Z axis experienced the greatest variability on both sides of the rover. While the back wheels experienced the greatest variability in the X axis. Both sides of the rover experiencing the same pattern demonstrates that the variability was consistent across wheel positions during the traverse. 
 
+The mean measurements showcase how average force does not adequately account for changing wheel loads. For instance, the front right wheel had a mean X axis force of -0.246 N but a standard deviation of 9.828 N, showing that a signed average close to zero is not indicative of small force variation.
+
+Force variability along each axis indicates different loading directions that should be considered in the wheel design. Forces in the longitudinal direction (forward/backwards) are relevant to the transfer of loads caused by ground resistance through the tread, spokes, and hub. Forces along the lateral direction (left/right) help evaluate sideways bending and ensure that attachments are secure. Vertical forces (up/down) are useful for evaluating radial support through the spokes. The results indicated that vertical fluctuations deserve attention at the front wheels, while longitudinal fluctuations also deserve attention at the rear wheels. 
+
+For the Lunabotics projects, this force variation analysis method could be applied to evaluate the wheel hub, spokes, and tread attachments to identify directions that warrant closer structural analysis and further load testing. Although this alone does not establish the required strength or fatigue life of a component. For that specific information regarding the material properties and specific geometry would need to be known.
 
 ## Question 3: How does the rover's pitch angle relate to the measured Y-axis torque at the front and rear wheels?
 
