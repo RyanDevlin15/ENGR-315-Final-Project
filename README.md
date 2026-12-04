@@ -171,22 +171,22 @@ The force variability for the front and center wheels (both left and right) was 
 
 ### Average and Maximum Y-Axis Torque vs. Pitch Angle Graphs
 
-![Front Left Wheel](Figures/Question1/FL_Torque_Pitch.png)
+![Front Left Wheel](Figures/Question3/FL_Torque_Pitch.png)
 **Figure 1:** Average and maximum resultant force and torque magnitudes over time for the front-left wheel.
 
-![Back Left Wheel](Figures/Question1/BL_Torque_Pitch.png)
+![Back Left Wheel](Figures/Question3/BL_Torque_Pitch.png)
 **Figure 1:** Average and maximum resultant force and torque magnitudes over time for the front-left wheel.
 
-![Front Right Wheel](Figures/Question1/FR_Torque_Pitch.png)
+![Front Right Wheel](Figures/Question3/FR_Torque_Pitch.png)
 **Figure 1:** Average and maximum resultant force and torque magnitudes over time for the front-left wheel.
 
-![Back Right Wheel](Figures/Question1/BR_Torque_Pitch.png)
+![Back Right Wheel](Figures/Question3/BR_Torque_Pitch.png)
 **Figure 1:** Average and maximum resultant force and torque magnitudes over time for the front-left wheel.
 
 **Table 4:** Slope and correlation coefficient of Y-axis torque vs. pitch angle for the front and rear wheels.
 
-| Wheel | Slope | r-value (Correlation Coefficient) |
-|---|---:|---:|
+| Wheel | Slope | Correlation Coefficient |
+|---|---|---|
 | Front Left (FL) | 0.2841 N·m/deg | 0.267 |
 | Back Left (BL) | -0.1227 N·m/deg | -0.120 |
 | Front Right (FR) | -0.2084 N·m/deg | -0.181 |
