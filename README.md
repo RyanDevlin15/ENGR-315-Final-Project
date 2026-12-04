@@ -169,6 +169,29 @@ The force variability for the front and center wheels (both left and right) was 
 
 ## Question 3: How does the rover's pitch angle relate to the measured Y-axis torque at the front and rear wheels?
 
+### Average and Maximum Y-Axis Torque vs. Pitch Angle Graphs
+
+![Front Left Wheel](Figures/Question1/FL_Torque_Pitch.png)
+**Figure 1:** Average and maximum resultant force and torque magnitudes over time for the front-left wheel.
+
+![Back Left Wheel](Figures/Question1/BL_Torque_Pitch.png)
+**Figure 1:** Average and maximum resultant force and torque magnitudes over time for the front-left wheel.
+
+![Front Right Wheel](Figures/Question1/FR_Torque_Pitch.png)
+**Figure 1:** Average and maximum resultant force and torque magnitudes over time for the front-left wheel.
+
+![Back Right Wheel](Figures/Question1/BR_Torque_Pitch.png)
+**Figure 1:** Average and maximum resultant force and torque magnitudes over time for the front-left wheel.
+
+**Table 4:** Slope and correlation coefficient of Y-axis torque vs. pitch angle for the front and rear wheels.
+
+| Wheel | Slope | r-value (Correlation Coefficient) |
+|---|---:|---:|
+| Front Left (FL) | 0.2841 N·m/deg | 0.267 |
+| Back Left (BL) | -0.1227 N·m/deg | -0.120 |
+| Front Right (FR) | -0.2084 N·m/deg | -0.181 |
+| Back Right (BR) | 0.0901 N·m/deg | 0.084 |
+
 # Conclusions
 
 ## Question 1: How do force and torque magnitudes vary over time as the rover traverses the course?
