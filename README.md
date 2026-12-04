@@ -194,6 +194,8 @@ The force variability for the front and center wheels (both left and right) was 
 | Front Right (FR) | -0.2084 N·m/deg | -0.181 |
 | Back Right (BR) | 0.0901 N·m/deg | 0.084 |
 
+Linear relationships between pitch angle and 1-second averaged Y-axis torque were weak for all four wheels, with correlation coefficients ranging from -0.181 to 0.267. The front-left wheel showed a weak positive correlation, while the back-left wheel showed a weak negative correlation. The front-right wheel also had a weak negative correlation, and the back-right wheel had a weak positive correlation. These results suggest that pitch angle alone does not strongly explain the observed variations in Y-axis torque for either the front or rear wheels.
+
 # Conclusions
 
 ## Question 1: How do force and torque magnitudes vary over time as the rover traverses the course?
@@ -222,7 +224,9 @@ For the Lunabotics projects, this force variation analysis method could be appli
 
 ## Question 3: How does the rover's pitch angle relate to the measured Y-axis torque at the front and rear wheels?
 
+The results show only a weak linear relationship between rover pitch angle and wheel Y-axis torque. The front wheels had somewhat stronger correlations than the rear wheels, but all four wheels had correlation coefficients between -0.181 and 0.267. The front-left and back-right slopes were positive, while the front-right and back-left slopes were negative. These weak correlations suggest that pitch angle alone does not strongly explain the observed variations in Y-axis torque for either the front or rear wheels. This may reflect differences in sensor orientation, wheel slip, terrain variation, or other factors that influence torque measurements.
 
+These results partially support our expectation: the fitted relationships differed between wheels, but there was no clear front-versus-rear pattern. Pitch alone does not explain most of the observed torque variation. Terrain roughness, wheel slip and speed changes are possible contributors. For Lunabotics rover design, this suggests that Y-axis torque may not be reliably predicted from pitch angle alone. Additional factors should be considered when evaluating wheel loading and drivetrain performance.
 
 # Actions that need to be completed
 *to be populated later*
