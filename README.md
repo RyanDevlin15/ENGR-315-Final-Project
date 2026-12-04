@@ -71,7 +71,7 @@ These measurements provide an opportunity to investigate how wheel loading varie
 
 **Tools:** pandas will be used to align the timestamped measurements, NumPy will support data processing, Matplotlib will generate time series plots, and SciPy will be used to calculate correlation and linear regression statistics.
 
-**Planned Visualizations:** Scatter plots will display pitch angle against Y-axis torque, with fitted regression lines to show the overall trends. Front and rear wheel measurements will be compared to determine whether their torque relationships with pitch differ. A weak relationship would suggest that pitch alone does not explain the observed torque variation.
+**Planned Visualizations:** Time series plots will display pitch angle against Y-axis torque, with fitted regression lines to show the overall trends. Front and rear wheel measurements will be compared to determine whether their torque relationships with pitch differ. A weak relationship would suggest that pitch alone does not explain the observed torque variation.
 
 # Results
 
