@@ -32,6 +32,7 @@ FR = fn.read_data(str(Data_Directory / "FTS_FR_CORRECTED.csv"))
 BR = fn.read_data(str(Data_Directory / "FTS_BR_CORRECTED.csv"))
 IMU = fn.read_data(str(Data_Directory / "IMU.csv"))
 
+# Trim the data to the recommended traverse boundary for analysis, which is between timestamps 1689876177 and 1689877343 nanoseconds.
 start, end = 1689876177 * 10**9, 1689877343 * 10**9 # These are the timestamps recommended for analysis in the dataset documentation
 FL, BL, FR, BR, IMU = [df[df['Timestamp'].between(start, end)].reset_index(drop=True)
                        for df in (FL, BL, FR, BR, IMU)]
