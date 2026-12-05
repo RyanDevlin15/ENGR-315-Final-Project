@@ -71,11 +71,3 @@ plt.ylabel("Force Standard Deviation (N)")
 plt.title("Force Variability Across Wheels")
 plt.legend(["X", "Y", "Z"], title="Axis")
 plt.show()
-
-
-
-
-
-
-
-
