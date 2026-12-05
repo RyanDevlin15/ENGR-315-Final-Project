@@ -65,7 +65,7 @@ These measurements provide an opportunity to investigate how wheel loading varie
 
 ## Question 3: How does the rover's pitch angle relate to the measured Y-axis torque at the front and rear wheels?
 
-**Method:** The rover's pitch angle will be obtained from the IMU's `Angle_Y` measurements. These values will be aligned by timestamp with the corrected `Torque_Y` measurements from the front-left, front-right, back-left, and back-right wheels. Scatter plots and linear regression will be used to investigate the relationship between pitch angle and Y-axis torque for the front and rear wheels.
+**Method:** The rover's pitch angle will be obtained from the IMU's `Angle_Y` measurements. These values will be trimmed to the traverse boundary recommended in Table 3 of the dataset documentation and aligned by timestamp with the corrected `Torque_Y` measurements from the front-left, front-right, back-left, and back-right wheels. Scatter plots and linear regression will be used to investigate the relationship between pitch angle and Y-axis torque for the front and rear wheels.
 
 **Metrics:** The primary metrics will be pitch angle, Y-axis torque, the correlation coefficient, and the slope of the fitted regression line. These values will help characterize the strength, direction, and approximate linear trend of the relationship.
 
