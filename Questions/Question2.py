@@ -63,6 +63,7 @@ stdev = pd.DataFrame(stdev, index=wheel_names)
 # Print results
 print(means.round(3))
 print(stdev.round(3))
+print(stdev.idxmax(axis=1))
 
 # Plot 
 stdev.plot(kind="bar")

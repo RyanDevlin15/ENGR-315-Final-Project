@@ -142,7 +142,7 @@ These measurements provide an opportunity to investigate how wheel loading varie
 **Table 2:** Mean force about each wheel’s measurement axes.
 
 | Wheel | Mean X-axis force (N) | Mean Y-axis force (N) | Mean Z-axis force (N) |
-|---|---:|---:|---:|
+|:---|:---:|:---:|:---:|
 | Front Left (FL) | -6.515 | -4.091 | 11.215 |
 | Center Left (CL) | -8.367 | -20.980 | -3.695 |
 | Back Left (BL) | 17.626 | 10.647 | 1.958 |
@@ -152,10 +152,10 @@ These measurements provide an opportunity to investigate how wheel loading varie
 
 The force variability for the front and center wheels (both left and right) was greatest in the Z axis, followed by X and then Z. Both the back wheels experienced the greatest for variability in the X axis, followed by Y and then Z. The front left wheel recorded the highest standard deviations in the X and Z axis of 10.537 N and 11.164 N. The back right wheel recorded the highest Y axis standard deviation or 8.452 N.
 
-**Table 3:** Sample standard deviation of force about each wheel’s measurement axes.
+**Table 3:** Standard deviation of force about each wheel’s measurement axes.
 
 | Wheel | X-axis standard deviation (N) | Y-axis standard deviation (N) | Z-axis standard deviation (N) |
-|---|---:|---:|---:|
+|:---|:---:|:---:|:---:|
 | Front Left (FL) | 10.537 | 7.996 | 11.164 |
 | Center Left (CL) | 7.716 | 7.466 | 9.550 |
 | Back Left (BL) | 8.820 | 7.646 | 5.877 |
