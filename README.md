@@ -181,8 +181,8 @@ The force variability for the front and center wheels (both left and right) was 
 | Wheel | Slope | Correlation Coefficient |
 |---|---|---|
 | Front Left (FL) | 0.2759 N·m/deg | 0.251 |
-| Back Left (BL) | 0.2563 N·m/deg | 0.219 |
-| Front Right (FR) | -0.1345 N·m/deg | -0.125 |
+| Front Right (FR) | 0.2563 N·m/deg | 0.219 |
+| Back Left (BL) | -0.1345 N·m/deg | -0.125 |
 | Back Right (BR) | -0.1658 N·m/deg | -0.150 |
 
 Linear relationships between pitch angle and 1-second averaged Y-axis torque were weak for all four wheels, with correlation coefficients ranging from -0.150 to 0.251. The front wheels showed positive correlations while the rear wheels showed negative correlations. These results suggest that pitch angle alone does not strongly explain the observed variations in Y-axis torque for either the front or rear wheels.
