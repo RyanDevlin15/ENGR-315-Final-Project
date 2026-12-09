@@ -6,6 +6,18 @@
 
 **Team Members:** Ryan Devlin, Andrew Koeppel, Nolan Tift
 
+# Project Organization
+
+This file is broken up into four folders: Data, Extra Files, Figures, and Questions.
+
+**Data:** This folder holds all the csv files that we used in our project. The first six files are the corrected force & torque data for each wheel. The seventh file is the GNSS data which holds the satellite information we used to plot the trajectory of the rover. The eight file is the IMU data.
+
+**Extra Files:** This folder holds the Function.py file. This file contains any functions used across multiple files and large functions used multiple times within a file to minimize the amount of lines of code within each Question file.
+
+**Figures:** This folder holds three subfolders, one for each question. Each subfolder holds whatever figures generated from code of their respective question.
+
+**Questions:** This folder holds the files for each question. There are three folders and each one has the code used to perform the analysis for it's respective question. Some of these files draw functions from the Function.py file so that the code within each Question file isn't too long.
+
 # Objective and Motivation
 Our team chose to investigate planetary rover loading and motion because of our interests in robotics and mechanical engineering. Two members of our team are also involved in the NASA rover Lunabotics capstone and wanted to pursue a project related to their capstone work. Analyzing force, torque, IMU, and GPS data from a planetary rover provides an opportunity to apply computational methods to a real-world engineering application while exploring questions relevant to rover design and operation.
 
@@ -227,9 +239,6 @@ For the Lunabotics projects, this force variation analysis method could be appli
 The results show only a weak linear relationship between rover pitch angle and wheel Y-axis torque. The front wheels had somewhat stronger correlations than the rear wheels, but all four wheels had correlation coefficients between -0.181 and 0.267. The front-left and back-right slopes were positive, while the front-right and back-left slopes were negative. These weak correlations suggest that pitch angle alone does not strongly explain the observed variations in Y-axis torque for either the front or rear wheels. This may reflect differences in sensor orientation, wheel slip, terrain variation, or other factors that influence torque measurements.
 
 These results partially support our expectation: the fitted relationships differed between wheels, but there was no clear front-versus-rear pattern. Pitch alone does not explain most of the observed torque variation. Terrain roughness, wheel slip and speed changes are possible contributors. For Lunabotics rover design, this suggests that Y-axis torque may not be reliably predicted from pitch angle alone. Additional factors should be considered when evaluating wheel loading and drivetrain performance.
-
-# Actions that need to be completed
-*to be populated later*
 
 # References/Source Files
 
