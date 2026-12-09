@@ -63,6 +63,7 @@ stdev = pd.DataFrame(stdev, index=wheel_names)
 # Print results
 print(means.round(3))
 print(stdev.round(3))
+print(stdev.idxmax(axis=1))
 
 # Plot 
 stdev.plot(kind="bar")
@@ -71,11 +72,3 @@ plt.ylabel("Force Standard Deviation (N)")
 plt.title("Force Variability Across Wheels")
 plt.legend(["X", "Y", "Z"], title="Axis")
 plt.show()
-
-
-
-
-
-
-
-

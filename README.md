@@ -77,11 +77,11 @@ These measurements provide an opportunity to investigate how wheel loading varie
 
 ## Question 3: How does the rover's pitch angle relate to the measured Y-axis torque at the front and rear wheels?
 
-**Method:** The rover's pitch angle will be obtained from the IMU's `Angle_Y` measurements. These values will be aligned by timestamp with the corrected `Torque_Y` measurements from the front-left, front-right, back-left, and back-right wheels. Time series plots and linear regression will be used to investigate the relationship between pitch angle and Y-axis torque for the front and rear wheels.
+**Method:** The rover's pitch angle will be obtained from the IMU's `Angle_Y` measurements. These values will be trimmed to the traverse boundary recommended in Table 3 of the dataset documentation and aligned by timestamp with the corrected `Torque_Y` measurements from the front-left, front-right, back-left, and back-right wheels. Scatter plots and linear regression will be used to investigate the relationship between pitch angle and Y-axis torque for the front and rear wheels.
 
 **Metrics:** The primary metrics will be pitch angle, Y-axis torque, the correlation coefficient, and the slope of the fitted regression line. These values will help characterize the strength, direction, and approximate linear trend of the relationship.
 
-**Tools:** pandas will be used to align the timestamped measurements, NumPy will support data processing, Matplotlib will generate time series plots, and SciPy will be used to calculate correlation and linear regression statistics.
+**Tools:** pandas will be used to align the timestamped measurements, NumPy will support data processing, Matplotlib will generate scatter plots, and SciPy will be used to calculate correlation and linear regression statistics.
 
 **Planned Visualizations:** Scatter plots will display pitch angle against Y-axis torque, with fitted regression lines to show the overall trends. Front and rear wheel measurements will be compared to determine whether their torque relationships with pitch differ. A weak relationship would suggest that pitch alone does not explain the observed torque variation.
 
@@ -154,7 +154,7 @@ These measurements provide an opportunity to investigate how wheel loading varie
 **Table 2:** Mean force about each wheel’s measurement axes.
 
 | Wheel | Mean X-axis force (N) | Mean Y-axis force (N) | Mean Z-axis force (N) |
-|---|---:|---:|---:|
+|:---|:---:|:---:|:---:|
 | Front Left (FL) | -6.515 | -4.091 | 11.215 |
 | Center Left (CL) | -8.367 | -20.980 | -3.695 |
 | Back Left (BL) | 17.626 | 10.647 | 1.958 |
@@ -164,10 +164,10 @@ These measurements provide an opportunity to investigate how wheel loading varie
 
 The force variability for the front and center wheels (both left and right) was greatest in the Z axis, followed by X and then Z. Both the back wheels experienced the greatest for variability in the X axis, followed by Y and then Z. The front left wheel recorded the highest standard deviations in the X and Z axis of 10.537 N and 11.164 N. The back right wheel recorded the highest Y axis standard deviation or 8.452 N.
 
-**Table 3:** Sample standard deviation of force about each wheel’s measurement axes.
+**Table 3:** Standard deviation of force about each wheel’s measurement axes.
 
 | Wheel | X-axis standard deviation (N) | Y-axis standard deviation (N) | Z-axis standard deviation (N) |
-|---|---:|---:|---:|
+|:---|:---:|:---:|:---:|
 | Front Left (FL) | 10.537 | 7.996 | 11.164 |
 | Center Left (CL) | 7.716 | 7.466 | 9.550 |
 | Back Left (BL) | 8.820 | 7.646 | 5.877 |
@@ -183,30 +183,21 @@ The force variability for the front and center wheels (both left and right) was 
 
 ### Average and Maximum Y-Axis Torque vs. Pitch Angle Graphs
 
-![Front Left Wheel](Figures/Question3/FL_Torque_Pitch.png)
-**Figure 16:** Average and maximum Y-Axis Torque vs. Pitch over time for the front-left wheel.
-
-![Back Left Wheel](Figures/Question3/BL_Torque_Pitch.png)
-**Figure 17:** Average and maximum Y-Axis Torque vs. Pitch over time for the back-left wheel.
-
-![Front Right Wheel](Figures/Question3/FR_Torque_Pitch.png)
-**Figure 18:** Average and maximum Y-Axis Torque vs. Pitch over time for the front-right wheel.
-
-![Back Right Wheel](Figures/Question3/BR_Torque_Pitch.png)
-**Figure 19:** Average and maximum Y-Axis Torque vs. Pitch over time for the back-right wheel.
+![Front and Read Wheels](Figures/Question3/Torque_Pitch.png)
+**Figure 16:** Average and maximum Y-Axis Torque vs. Pitch over time for the front and rear wheels.
 
 ### Correlation Analysis
 
-**Table 4:** Slope and correlation coefficient of Y-axis torque vs. pitch angle for the front and rear wheels.
+**Table 4:** Slope and correlation coefficient of Y-axis Torque vs. Pitch for the front and rear wheels.
 
 | Wheel | Slope | Correlation Coefficient |
 |---|---|---|
-| Front Left (FL) | 0.2841 N·m/deg | 0.267 |
-| Back Left (BL) | -0.1227 N·m/deg | -0.120 |
-| Front Right (FR) | -0.2084 N·m/deg | -0.181 |
-| Back Right (BR) | 0.0901 N·m/deg | 0.084 |
+| Front Left (FL) | 0.2759 N·m/deg | 0.251 |
+| Front Right (FR) | 0.2563 N·m/deg | 0.219 |
+| Back Left (BL) | -0.1345 N·m/deg | -0.125 |
+| Back Right (BR) | -0.1658 N·m/deg | -0.150 |
 
-Linear relationships between pitch angle and 1-second averaged Y-axis torque were weak for all four wheels, with correlation coefficients ranging from -0.181 to 0.267. The front-left wheel showed a weak positive correlation, while the back-left wheel showed a weak negative correlation. The front-right wheel also had a weak negative correlation, and the back-right wheel had a weak positive correlation. These results suggest that pitch angle alone does not strongly explain the observed variations in Y-axis torque for either the front or rear wheels.
+Linear relationships between pitch angle and 1-second averaged Y-axis torque were weak for all four wheels, with correlation coefficients ranging from -0.150 to 0.251. The front wheels showed positive correlations while the rear wheels showed negative correlations. These results suggest that pitch angle alone does not strongly explain the observed variations in Y-axis torque for either the front or rear wheels.
 
 # Conclusions
 
@@ -236,9 +227,9 @@ For the Lunabotics projects, this force variation analysis method could be appli
 
 ## Question 3: How does the rover's pitch angle relate to the measured Y-axis torque at the front and rear wheels?
 
-The results show only a weak linear relationship between rover pitch angle and wheel Y-axis torque. The front wheels had somewhat stronger correlations than the rear wheels, but all four wheels had correlation coefficients between -0.181 and 0.267. The front-left and back-right slopes were positive, while the front-right and back-left slopes were negative. These weak correlations suggest that pitch angle alone does not strongly explain the observed variations in Y-axis torque for either the front or rear wheels. This may reflect differences in sensor orientation, wheel slip, terrain variation, or other factors that influence torque measurements.
+The results show only a weak linear relationship between rover pitch angle and wheel Y-axis torque. The front wheels had somewhat stronger correlations than the rear wheels, but all four wheels had correlation coefficients between -0.150 and 0.251. The front wheels showed positive slopes and correlation coefficients while the rear wheels showed negative slopes and correlation coefficients. These weak correlations suggest that pitch angle alone does not strongly explain the observed variations in Y-axis torque for either the front or rear wheels. This may reflect  differences caused by wheel slip, terrain variation, or other factors that influence torque measurements.
 
-These results partially support our expectation: the fitted relationships differed between wheels, but there was no clear front-versus-rear pattern. Pitch alone does not explain most of the observed torque variation. Terrain roughness, wheel slip and speed changes are possible contributors. For Lunabotics rover design, this suggests that Y-axis torque may not be reliably predicted from pitch angle alone. Additional factors should be considered when evaluating wheel loading and drivetrain performance.
+These results partially support our expectation. Front-wheel Y-axis torque increased as the rover pitched nose-up (r = 0.22 to 0.25), while rear-wheel torque decreased (r = -0.13 to -0.15). All four relationships were weak, with pitch explaining less than 7% of the variation in torque at any wheel. For Lunabotics rover design, this suggests that pitch angle alone may not reliably predict Y-axis torque, so additional factors should be considered when evaluating wheel loading and drivetrain performance.
 
 # References/Source Files
 

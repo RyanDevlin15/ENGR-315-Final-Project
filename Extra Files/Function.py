@@ -1,5 +1,6 @@
 import pandas as pd
 import numpy as np
+import scipy.stats as stats
 import matplotlib.pyplot as plt
 from scipy.signal import find_peaks
 
@@ -113,6 +114,30 @@ def plot_average_maximum_with_pitch(averaged, maximum, pitch, title, ylabel1, yl
     ax2.legend(lines1 + lines2, labels1 + labels2, loc='upper right')
 
     plt.tight_layout()
+
+# Create scatter plot of torque vs. pitch angle
+def plot_torque_vs_pitch(wheels, Pitch_Averaged):
+    fig, axes = plt.subplots(2, 2, figsize=(11, 8), sharex=True, sharey=True)
+
+    for ax, (name, df) in zip(axes.flat, wheels.items()):
+        sign = -1 if 'Right' in name else 1 # this is to account for the fact that the right wheels have opposite torque direction compared to the left wheels, per dataset documentation
+        Torque_Averaged = (sign * df['Torque_Y']).groupby(group_timestamps(df)).mean()  # Average Torque_Y for each time bin
+        data = pd.concat([Pitch_Averaged, Torque_Averaged], axis=1, keys=['pitch', 'torque']).dropna() # Keep only time bins that have both pitch and torque
+
+        slope, intercept = np.polyfit(data['pitch'], data['torque'], deg=1)
+        r, p = stats.pearsonr(data['pitch'], data['torque'])
+        print(f"{name}: slope={slope:.4f} N·m/deg, intercept={intercept:.4f}, r={r:.3f}")
+
+        x = np.array([data['pitch'].min(), data['pitch'].max()])
+        ax.scatter(data['pitch'], data['torque'], alpha=0.5)
+        ax.plot(x, slope * x + intercept, color='black')
+        ax.set_title(f"{name} (r = {r:.3f})")
+        ax.grid(True)
+
+    fig.suptitle('Y-Axis Torque vs. Pitch (1 s averages)')
+    fig.supxlabel('Pitch (degrees)')
+    fig.supylabel('Torque Y (N·m)')
+    fig.tight_layout()
 
 # Calculate the mean, standard deviation, maximum, minimum, and median for each wheel's force and torque magnitudes
 def calculate_statistics(force, torque):
